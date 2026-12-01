@@ -524,6 +524,8 @@ const TITLES = [
     when: x => press(x) && x.r.err === 0 },
   { id: 'master', name: '貓界按摩大師',         icon: '👑', cond: '連續通過全部 3 關',                       hint: '三關全部過。',                    cmt: '奇蹟似地活著摸完肚子，獲得主子 3 秒勉強的呼嚕，今日功德圓滿！',
     when: x => x.at === 'end' && x.win },
+  { id: 'hardwin', name: '盲擼大師',           icon: '🙈', cond: '困難模式三關全破',                         hint: '最難的模式，看不到爽度條也要摸完。', cmt: '貓掌遮住爽度條也擋不住你，主子的呼嚕頻率已經刻在你手上了。',
+    when: x => x.at === 'end' && x.win && x.diff === 'hard' },
   { id: 'slave',  name: '勉強及格的奴才',       icon: '🥉', cond: '通過第 2 關，死在第 3 關',               hint: '倒在魔王關前……',                  cmt: '下巴、頭頂都過了，肚子還是不給摸。奴才就是奴才。',
     when: x => x.at === 'end' && !x.win && x.res.length === 3 && x.res.filter(r => r.ok).length === 2 },
   { id: 'air',    name: '空氣擼貓手',           icon: '💨', cond: '還沒超過 10.0% 就放手',                   hint: '手才剛碰到……',                    cmt: '摸了個寂寞，主子甚至沒發現你碰過牠。',
@@ -951,7 +953,7 @@ const gradeIdx = score => { let i = 0; GRADES.forEach((G, k) => { if (score >= G
 const faceSrc = g => `img/fx/face-${g.toLowerCase()}.webp`;
 // 這一輪的主稱號
 function mainTitle() {
-  if (S.outcome === 'win') return 'master';
+  if (S.outcome === 'win') return S.diff === 'hard' ? 'hardwin' : 'master';
   if (S.lv === 2 && S.res.filter(x => x.ok).length === 2) return 'slave';
   const k = S.res[S.res.length - 1].kind;
   return { air: 'air', close: 'close', closeLate: 'close', coward: 'coward', board: 'board', burst: 'burst' }[k];
