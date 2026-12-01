@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>主子摸摸耐受度：擼貓拆彈｜日日暖暖貓之窩</title>
+<meta name="description" content="按住摸貓，爽度進綠區就放手！太早嫌你敷衍，太晚小心被咬。三關，手機電腦都能玩，免安裝。主子都是日日暖暖貓之窩的真實貓咪。">
+<!-- 分享到 Threads／FB／LINE 時的預覽（圖片要寫完整網址） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="主子摸摸耐受度：擼貓拆彈">
+<meta property="og:description" content="按住摸貓，爽度進綠區就放手！太早嫌你敷衍，太晚小心被咬。">
+<meta property="og:url" content="https://jueyi0206.github.io/cat-petting/">
+<meta property="og:image" content="https://jueyi0206.github.io/cat-petting/img/cover.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff4ea">
+<style>
+:root{
+  --bg:#fff4ea;--ink:#3b2a1e;--soft:#7a6252;--faint:#a8927f;--line:#ead8c4;--card:#fff;
+  --o:#ef7d4f;--o-dk:#c95e33;--ok:#3f9f6c;--bad:#d9534a;--zone:#5cc28a;--danger:#f2a29a;
+  --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
+  --font:"jf open 粉圓","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+/* 防誤觸：手機長按不放大、不反白、不跳選單 */
+html,body{margin:0;height:100%;background:#2a1d14;color:var(--ink);font:16px/1.5 var(--font);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+button,a{font:inherit;color:inherit}
+/* 手機直式優先：最寬 450px、電腦上是置中的 9:16 */
+#app{position:relative;width:100%;max-width:min(450px,56.25vh);max-width:min(450px,56.25dvh);height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);
+  display:flex;flex-direction:column;padding:calc(var(--top) + 10px) 14px calc(var(--bot) + 14px)}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0}
+.screen[hidden]{display:none}
+.icon{width:38px;height:38px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--card);font-size:18px;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:18px;background:var(--o);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 6px 0 var(--o-dk);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--o-dk)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.threads{background:#111;box-shadow:0 6px 0 #000}
+
+/* ===== 開始畫面 ===== */
+.title{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.title .kicker{margin:0;color:var(--soft);font-weight:800;letter-spacing:.08em}
+.title h1{margin:-6px 0 0;font-size:clamp(34px,11vw,48px);letter-spacing:.06em;line-height:1.1}
+.boss{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:left}
+.boss .pic{flex:none;width:76px;height:76px;border-radius:20px;background:#f6ebde;display:grid;place-items:center;overflow:hidden}
+.boss .pic img{width:92%;height:92%;object-fit:contain}
+.boss small{display:block;color:var(--soft);font-weight:800}
+.boss strong{display:block;font-size:20px}
+.boss .real{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.boss .swap{flex:none;align-self:flex-start;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:#fff7ec;font-size:13px;font-weight:800;cursor:pointer}
+.rules{margin:0;padding:10px 14px 10px 30px;border-radius:16px;background:#fff9f2;border:1.5px dashed var(--line);text-align:left;color:var(--soft);font-size:14px;line-height:1.7}
+.rules b{color:var(--ink)}
+.stat{color:var(--soft);font-size:13px;font-weight:700}
+
+/* ===== 遊戲畫面 ===== */
+.top{display:flex;align-items:center;gap:10px}
+.lvchip{padding:4px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:900}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{width:12px;height:12px;border-radius:50%;background:#f1e3d2;border:2px solid var(--line)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.dots i.now{border-color:var(--o)}
+.dots i.bad{background:var(--bad);border-color:var(--bad)}
+.meter-wrap{position:relative;margin:14px 0 6px}
+.meter-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}
+.meter-head .pct{font-size:22px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:28px;margin-top:4px;border-radius:999px;background:#f1e3d2;border:2px solid var(--line);overflow:hidden}
+/* 順序：爽度條在最底下，綠區、危險區半透明疊在上面，爽度條經過時綠區還是看得到 */
+.meter .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffe0b8,#ffb58a)}
+.meter .danger{position:absolute;top:0;bottom:0;right:0;background:rgba(232,96,84,.45)}
+.meter .zone{position:absolute;top:0;bottom:0;background:rgba(52,178,106,.6);box-shadow:inset 2px 0 0 #2f9b5d,inset -2px 0 0 #2f9b5d}
+.meter .needle{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;left:0;background:var(--ink);border-radius:2px}
+/* ===== 貓掌遮條（第 3 關）：這裡是 CSS 畫的貓掌，之後可以換成貓掌照片 ===== */
+.paw{position:absolute;right:-4px;top:-80px;width:60%;height:150px;z-index:5;pointer-events:none;transform:translateY(-130%);transition:transform .22s cubic-bezier(.3,1.4,.6,1)}
+.paw.on{transform:translateY(0)}
+.paw .arm{position:absolute;left:28%;top:0;width:44%;height:110px;border-radius:40px 40px 0 0;background:linear-gradient(90deg,#e9d9c4,#f6ecdf 50%,#e9d9c4)}
+.paw .pad{position:absolute;left:6%;right:6%;bottom:0;height:78px;border-radius:50% 50% 44% 44%;background:#f8efe3;box-shadow:0 6px 0 rgba(0,0,0,.12),inset 0 -6px 0 rgba(0,0,0,.05)}
+.paw .pad::before{content:"";position:absolute;left:50%;bottom:10px;width:34%;height:40%;margin-left:-17%;border-radius:50% 50% 45% 45%;background:#f4a7b2}   /* 大肉球 */
+.paw .pad b{position:absolute;top:16%;width:13%;height:24%;border-radius:50%;background:#f4a7b2}                                                      /* 四顆小肉球 */
+.paw .pad b:nth-child(1){left:14%;top:30%}
+.paw .pad b:nth-child(2){left:32%}
+.paw .pad b:nth-child(3){left:55%}
+.paw .pad b:nth-child(4){left:73%;top:30%}
+.status{min-height:1.6em;margin:2px 0 0;text-align:center;font-weight:900;color:var(--soft)}
+.status.warn{color:var(--bad)}
+.stage{position:relative;flex:1;min-height:0;margin:6px 0 10px;border-radius:24px;background:radial-gradient(80% 60% at 50% 70%,#ffe9d4,#fff4ea 70%);border:1.5px solid var(--line);overflow:hidden;touch-action:none;cursor:pointer}
+/* ===== 貓咪：這裡用去背沙龍照（img/cats/）；之後要換照片改 CATS 的 img ===== */
+.cat{position:absolute;left:50%;top:57%;width:80%;height:70%;transform:translate(-50%,-50%)}
+.cat img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(70,45,25,.25));transition:filter .2s}
+.cat.purr img{animation:purr .18s ease-in-out infinite}
+.cat.tremble img{animation:tremble .09s linear infinite}
+.cat.bliss img{filter:drop-shadow(0 12px 10px rgba(70,45,25,.25)) saturate(1.15) brightness(1.04)}
+.cat.danger img{filter:drop-shadow(0 0 16px rgba(220,50,40,.6)) saturate(1.2)}
+@keyframes purr{0%,100%{translate:0 0}50%{translate:0 1.5px}}
+@keyframes tremble{0%{translate:-2px 0}25%{translate:2px 1px}50%{translate:-1px -1px}75%{translate:2px 0}100%{translate:-2px 0}}
+.nametag{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:rgba(59,42,30,.78);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+/* 表情氣泡：用 Emoji 表現貓咪現在的心情（之後可以換成表情照片） */
+.say{position:absolute;right:6%;top:13%;display:flex;align-items:center;gap:6px;max-width:64%;padding:6px 12px;border-radius:18px;background:#fff;border:2px solid var(--line);font-weight:900;font-size:14px;box-shadow:0 6px 14px rgba(70,45,25,.12)}
+.say b{font-size:26px;line-height:1}
+.say[hidden]{display:none}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;font-size:22px;animation:float 1.2s ease-out forwards}
+@keyframes float{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-120px) scale(1.25)}}
+/* 抓痕（被咬時） */
+/* ===== 擼過頭：整個畫面抓下兩道貓爪 =====
+   爪痕圖：img/fx/claw.webp（AI 生的綠底圖，用 tools/去綠幕.py 去背；原圖在 art/爪痕_原圖.jpeg）
+   第一道從右上往左下劃開；第二道是同一張圖左右翻面、慢 0.14 秒，兩道交叉 */
+.claws{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.claw{position:absolute;width:78%;aspect-ratio:1/1;background:url(img/fx/claw.webp) center/contain no-repeat;
+  filter:drop-shadow(0 6px 10px rgba(90,10,0,.35));clip-path:polygon(100% 0,100% 0,100% 0)}
+.claw.c1{left:-4%;top:14%;transform:rotate(-6deg)}
+.claw.c2{right:-6%;top:34%;transform:scaleX(-1) rotate(-4deg)}
+.claws.on .c1{animation:slash .17s ease-out forwards}
+.claws.on .c2{animation:slash .17s ease-out .14s forwards}
+/* 從右上角往左下角掃開（三角形從角落長大到蓋住整張；翻面的那道會跟著變成從左上掃開） */
+@keyframes slash{from{clip-path:polygon(100% 0,100% 0,100% 0)}to{clip-path:polygon(100% 0,-100% 0,100% 200%)}}
+@keyframes claw{to{height:62%}}
+.banner{position:absolute;left:50%;top:44%;z-index:6;transform:translate(-50%,-50%) scale(.8);opacity:0;width:84%;padding:12px 14px;border-radius:18px;background:#fff;border:3px solid var(--ok);text-align:center;font-weight:900;font-size:20px;pointer-events:none;transition:.18s}
+.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner.bad{border-color:var(--bad)}
+.press{position:relative;width:100%;padding:18px 14px;border:0;border-radius:22px;background:var(--o);color:#fff;font-size:20px;font-weight:900;box-shadow:0 7px 0 var(--o-dk);touch-action:none;cursor:pointer}
+.press.down{transform:translateY(5px);box-shadow:0 2px 0 var(--o-dk);background:#e86c3d}
+.press:disabled{opacity:.55}
+/* 危險區：整個畫面閃紅光；被咬：畫面劇烈震動 */
+.flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,rgba(255,60,40,0) 40%,rgba(255,60,40,.35));opacity:0}
+.flash.on{animation:redpulse .5s ease-in-out infinite}
+.flash.hit{opacity:1;background:rgba(220,30,20,.35);transition:opacity .6s}
+@keyframes redpulse{50%{opacity:1}}
+/* 大力震動一下：一次重重的撞擊，很快回穩（跟第二道貓爪同時） */
+#app.shake{animation:jolt .42s cubic-bezier(.2,.8,.3,1)}
+@keyframes jolt{0%{translate:0 0;rotate:0deg}12%{translate:-30px 18px;rotate:-2.5deg}30%{translate:20px -12px;rotate:1.6deg}50%{translate:-8px 5px;rotate:-.6deg}72%{translate:3px -2px;rotate:.2deg}100%{translate:0 0;rotate:0deg}}
+
+/* ===== 結算：方形卡片，適合手機截圖 ===== */
+.result{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;container-type:inline-size}
+/* 卡片至少是正方形（min-height＝寬度）；字比較多就往下長，不會把卡片撐寬 */
+.card{width:100%;min-height:100cqw;flex:none;display:flex;flex-direction:column;gap:2.4%;padding:5%;border-radius:24px;background:linear-gradient(160deg,#fffaf3,#ffe9d6);border:2px solid var(--line);box-shadow:0 14px 30px rgba(70,45,25,.18);container-type:inline-size}
+.card-top{display:flex;justify-content:space-between;font-size:4cqw;font-weight:900;color:var(--soft);letter-spacing:.05em}
+.card-main{display:flex;gap:4%;align-items:stretch;flex:1;min-height:0}
+/* ===== 媒體框 1:1：之後換成 LITVIDEO 生成的 2 秒結局短片 =====
+   換法：把 <img id="mediaImg"> 換成
+   <video id="mediaVid" src="video/結局.mp4" autoplay muted loop playsinline></video>
+   （video 的 CSS 跟 img 一樣：width/height 100%、object-fit:cover） */
+.media{position:relative;flex:none;width:46%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#ffd9b8,#ffeedd);border:2px solid #f3d6b9;display:grid;place-items:center}
+.media img,.media video{width:92%;height:92%;object-fit:contain}
+.media .tag{position:absolute;left:6px;bottom:6px;padding:0 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-size:2.6cqw;font-weight:700}
+.media .tag[hidden]{display:none}
+.media .stamp{position:absolute;right:6px;top:6px;font-size:9cqw;line-height:1}
+.nums{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.5cqw}
+.nums .lbl{font-size:3.8cqw;font-weight:800;color:var(--soft)}
+.nums .pct{font-size:17cqw;font-weight:900;line-height:.95;font-variant-numeric:tabular-nums}
+.nums .pct small{font-size:7cqw}
+.nums .lv{font-size:4.4cqw;font-weight:900}
+.nums .lv b{color:var(--o-dk)}
+.card .ttl{font-size:7.2cqw;font-weight:900;line-height:1.2}
+.card .cmt{font-size:4cqw;color:var(--soft);line-height:1.45}
+.card .real{margin-top:auto;padding-top:2%;border-top:1.5px dashed #ecd2b6;font-size:3.3cqw;color:var(--faint);line-height:1.4}
+.card .real b{color:var(--soft)}
+.card .card-disc{font-size:2.9cqw;color:var(--faint);text-align:right}
+.disc{margin:0;color:var(--faint);font-size:12px;line-height:1.5}
+.row{display:flex;gap:10px}
+.row .btn{flex:1;font-size:16px;padding:12px 8px}
+@media (prefers-reduced-motion:reduce){.cat.purr img,.cat.tremble img,.heart,#app.shake,.flash.on{animation:none}.claws.on .claw{animation:none;clip-path:none}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 開始畫面 ===== -->
+  <section class="screen" id="titleScreen">
+    <div class="title">
+      <p class="kicker">主子摸摸耐受度</p>
+      <h1>擼貓拆彈</h1>
+      <div class="boss">
+        <span class="pic"><img id="bossImg" alt=""></span>
+        <span style="flex:1;min-width:0"><small>今天的主子</small><strong id="bossName"></strong><span class="real" id="bossReal"></span></span>
+        <button class="swap" type="button" id="swapBtn">換一隻</button>
+      </div>
+      <ol class="rules">
+        <li><b>按住</b>貓咪或下面的大按鈕開始擼</li>
+        <li>呼嚕爽度進到<b style="color:var(--ok)">綠色區</b>就<b>放手</b></li>
+        <li>太早放：主子嫌你敷衍；太晚放：<b style="color:var(--bad)">被咬</b></li>
+        <li>三關：下巴 → 頭頂 → 肚子（魔王）</li>
+      </ol>
+      <button class="btn" type="button" id="startBtn">開始擼貓</button>
+      <div class="stat" id="titleStat"></div>
+      <p class="disc">※ 這只是遊戲，貓咪在遊戲裡的反應不代表牠們真實的性格。</p>
+    </div>
+  </section>
+
+  <!-- ===== 遊戲畫面 ===== -->
+  <section class="screen" id="playScreen" hidden>
+    <div class="top">
+      <span class="lvchip" id="lvChip"></span>
+      <span class="dots" id="dots"><i></i><i></i><i></i></span>
+      <button class="icon" type="button" id="muteBtn" aria-label="靜音">🔊</button>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-head"><span>呼嚕爽度</span><span class="pct" id="pct">0%</span></div>
+      <div class="meter" id="meter">
+        <i class="fill" id="fill"></i><i class="danger" id="danger"></i><i class="zone" id="zone"></i><i class="needle" id="needle"></i>
+      </div>
+      <div class="paw" id="paw"><i class="arm"></i><i class="pad"><b></b><b></b><b></b><b></b></i></div>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="stage" id="stage">
+      <span class="nametag" id="nameTag"></span>
+      <div class="cat" id="cat"><img id="catImg" alt=""></div>
+      <div class="say" id="say" hidden><b id="sayFace"></b><span id="sayText"></span></div>
+      <div class="hearts" id="hearts"></div>
+      <div class="banner" id="banner"></div>
+    </div>
+    <button class="press" type="button" id="pressBtn">按住・開始擼</button>
+  </section>
+
+  <!-- ===== 結算畫面 ===== -->
+  <section class="screen" id="resultScreen" hidden>
+    <div class="result">
+      <div class="card" id="card">
+        <div class="card-top"><span>🐾 擼貓拆彈・戰績</span><span id="rDate"></span></div>
+        <div class="card-main">
+          <div class="media" id="media">
+            <!-- ===== 媒體框：之後換成 2 秒結局短片（換法見上面 CSS 的註解） ===== -->
+            <img id="mediaImg" alt="">
+            <span class="stamp" id="rStamp"></span>
+            <span class="tag" id="mediaTag" hidden>🎬 結局短片預留</span>
+          </div>
+          <div class="nums">
+            <span class="lbl" id="rPart"></span>
+            <span class="pct"><span id="rPct">0</span><small>%</small></span>
+            <span class="lv">通過 <b id="rLv">0</b> / 3 關</span>
+          </div>
+        </div>
+        <div class="ttl" id="rTitle"></div>
+        <div class="cmt" id="rCmt"></div>
+        <div class="real"><b id="rCat"></b>　<span id="rReal"></span></div>
+        <div class="card-disc">※ 這只是遊戲，不代表貓咪性格</div>
+      </div>
+      <button class="btn" type="button" id="againBtn">再擼一次</button>
+      <div class="row">
+        <a class="btn threads" id="shareBtn" target="_blank" rel="noopener">曬戰績到 Threads</a>
+        <button class="btn ghost" type="button" id="homeBtn">回首頁</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+  <!-- 擼過頭的兩道貓爪：蓋在整個畫面最上面 -->
+  <div class="claws" id="claws">
+    <div class="claw c1"></div>
+    <div class="claw c2"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+
+// ================= 調整難度改這裡（規格書第 3 節的表） =================
+// lo～hi＝綠區（%）；speed＝爽度條每秒漲幾 %（陣列＝隨機變速的最慢～最快）
+const LEVELS = [
+  { part: '下巴', lo: 65, hi: 85, speed: 28,       trick: null,   tip: '新手關：慢慢來，進綠區就放手' },
+  { part: '頭頂', lo: 70, hi: 80, speed: 42,       trick: 'ears', tip: '超過一半會飛機耳，綠區變窄了' },
+  { part: '肚子', lo: 73, hi: 78, speed: [22, 75], trick: 'paw',  tip: '魔王關：忽快忽慢，貓掌還會遮住爽度條' },
+];
+const CHANGE_EVERY = [0.25, 0.55];   // 第 3 關多久換一次速度（秒）
+
+// ================= 滿意度：放手的位置越接近綠區正中間，主子越滿意 =================
+// 綠區正中間＝100%，綠區邊緣＝SAT_EDGE；綠區外越遠越低：
+//   太早放：離綠區 EARLY_ZERO 個百分點以上就歸零；太晚放：衝到 100% 歸零
+const SAT_EDGE = 80, EARLY_ZERO = 40;
+function satisfaction(v, L) {
+  const c = (L.lo + L.hi) / 2, w = (L.hi - L.lo) / 2;
+  if (v >= L.lo && v <= L.hi) return Math.round(100 - Math.abs(v - c) / w * (100 - SAT_EDGE));
+  if (v < L.lo) return Math.round(SAT_EDGE * Math.max(0, 1 - (L.lo - v) / EARLY_ZERO));
+  return Math.round(SAT_EDGE * Math.max(0, 1 - (v - L.hi) / (100 - L.hi)));
+}
+
+// ================= 主子們：日日暖暖中途貓窩的真實貓咪 =================
+// img＝img/cats/<img>.webp（從「新手志工的一天」的去背沙龍照複製過來）
+// real＝牠真實的個性，出處是認養海報原文或志工確認過的小故事（見 ../貓咪個性出處.md），結算卡最下面會顯示
+// 奶油沒有放：志工確認牠不會翻肚，不適合「摸肚子」魔王關
+const CATS = [
+  { id: 'doudou',     name: '兜兜',   real: '樂活小跟班：親人愛撒嬌，被摸肚子會抱著手快樂踢踢。' },
+  { id: 'chienchien', name: '錢錢',   real: '天真憨厚暖男：對人超黏，會翻肚討摸。' },
+  { id: 'jill',       name: '吉兒',   real: '細緻暖心小名媛：親人，送養會上會躺著給人摸。' },
+  { id: 'bruce',      name: '布魯斯', real: '正氣大哥：身軀纖長，私底下最愛咬塑膠袋。' },
+  { id: 'brook',      name: '布魯克', real: '傲嬌小童：活動力極強、喜歡爬高、愛催飯。' },
+  { id: 'heimuer',    name: '黑木耳', real: '頑皮傻妞：自帶白色脖圍，著迷玩具，吃飯超快。' },
+  { id: 'heimeigui',  name: '黑玫瑰', real: '蒙面 I 型俠女：吃飯慢，擅長在角落觀察，極度機警。' },
+  { id: 'sher',       name: '雪兒',   real: '認養海報原話：「只認肉泥，其餘免談。」' },
+  { id: 'xiaohu',     name: '小虎',   real: '白短襪文青男：睡到自然醒，再默默清盤。' },
+  { id: 'baobao',     name: '寶寶',   real: '特級隱士：專注觀察，保持距離美感。' },
+  { id: 'mile',       name: '米樂',   real: '閃電秘密客：膽小、機警、擅觀察。' },
+  { id: 'qiufeng',    name: '秋楓',   real: '食量佳、活動力強，但容易緊張。' },
+  { id: 'qiumei',     name: '秋妹',   real: '食量佳，較為膽小，喜歡趴趴姿。' },
+];
+const imgSrc = c => `img/cats/${c.img || c.id}.webp`;
+
+// ================= 稱號庫（規格書第 5 節） =================
+const TITLES = {
+  early: [
+    ['膽小鏟屎官', '主子覺得你很敷衍，已將你降級為自動開罐器。'],
+    ['空氣擼貓手', '摸了個寂寞，主子甚至沒發現你碰過牠。'],
+  ],
+  bite: [
+    ['行走的貓抓板', '獲得 47 個齒痕，建議立即施打破傷風。'],
+    ['觸碰逆鱗者', '摸{部位}超過 0.5 秒，這就是人類貪婪的代價。'],   // {部位}＝被咬的那一關（下巴／頭頂／肚子）
+  ],
+  win: [['貓界按摩大師', '奇蹟似地活著摸完肚子，獲得主子 3 秒勉強的呼嚕，今日功德圓滿！']],
+};
+// 分享到 Threads 的遊戲網址：留空就用現在這一頁的網址（上線到 GitHub Pages 以後自動是正確的網址）
+const GAME_URL = '';
+
+// ================= 存檔（只存在這台瀏覽器；鍵名一律 lumao- 開頭） =================
+const GAME = 'lumao';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(GAME + '-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(GAME + '-' + k, JSON.stringify(v)); } catch {} },
+};
+const num = k => { const n = store.get(k, 0); return typeof n === 'number' && n >= 0 ? n : 0; };
+
+// ================= 音效：Web Audio 合成（iPhone 要點過畫面才能出聲，第一次按住時才建立） =================
+let AC = null, muted = store.get('muted', false) === true, purr = null;
+function ensureAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {} }
+function tone(freq, dur, type = 'sine', vol = 0.15, delay = 0, to = null) {
+  if (muted || !AC) return;
+  try {
+    const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch {}
+}
+function noise(dur, freq, vol, delay = 0) {   // 抓痕：一小段雜訊過帶通濾波
+  if (muted || !AC) return;
+  try {
+    const t = AC.currentTime + delay, n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol;
+    s.connect(f).connect(g).connect(AC.destination); s.start(t);
+  } catch {}
+}
+// 呼嚕：低頻鋸齒波，音量被一個每秒 20 多下的低頻振盪調變，聽起來像震動；爽度越高越快
+function purrStart() {
+  if (muted || !AC || purr) return;
+  try {
+    const o = AC.createOscillator(), lp = AC.createBiquadFilter(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 68; lp.type = 'lowpass'; lp.frequency.value = 320;
+    g.gain.value = 0.07; lfo.frequency.value = 20; lg.gain.value = 0.07;
+    lfo.connect(lg).connect(g.gain); o.connect(lp).connect(g).connect(AC.destination);
+    o.start(); lfo.start(); purr = { o, lfo, g };
+  } catch {}
+}
+function purrSet(v) { if (!purr) return; const t = AC.currentTime; purr.lfo.frequency.setTargetAtTime(18 + v * 0.22, t, 0.05); purr.o.frequency.setTargetAtTime(64 + v * 0.35, t, 0.05); }
+function purrStop() {
+  if (!purr) return;
+  try { const t = AC.currentTime; purr.g.gain.cancelScheduledValues(t); purr.g.gain.setTargetAtTime(0, t, 0.02); purr.o.stop(t + 0.12); purr.lfo.stop(t + 0.12); } catch {}
+  purr = null;
+}
+const SFX = {
+  ding() { tone(988, 0.16, 'sine', 0.16); tone(784, 0.3, 'sine', 0.16, 0.14); },          // 叮咚
+  meh() { tone(320, 0.32, 'triangle', 0.14, 0, 170); },                                     // 太早放手
+  bite() {   // 警報＋兩聲抓痕（對齊兩道貓爪）＋第二道的重擊
+    tone(1500, 0.14, 'square', 0.08, 0, 700); tone(1500, 0.14, 'square', 0.08, 0.16, 700);
+    noise(0.12, 3000, 0.55, 0); noise(0.14, 2600, 0.65, 0.14); tone(90, 0.25, 'sine', 0.35, 0.14, 45);
+  },
+  win() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.18, 'sine', 0.13, i * 0.1)); },
+};
+function drawMute() { $('muteBtn').textContent = muted ? '🔇' : '🔊'; $('muteBtn').setAttribute('aria-label', muted ? '開啟聲音' : '靜音'); }
+$('muteBtn').onclick = () => { muted = !muted; store.set('muted', muted); if (muted) purrStop(); else ensureAudio(); drawMute(); };
+
+// ================= 狀態 =================
+// phase：title → ready（等你按住）→ hold（擼中）→ judge（顯示結果）→ ready 下一關 … → result
+const S = { phase: 'title', lv: 0, v: 0, speed: 0, nextChange: 0, cat: null, stopAt: 0, sat: 0, passed: 0, outcome: '', heartT: 0, lastCat: '' };
+
+function show(id) { for (const s of ['titleScreen', 'playScreen', 'resultScreen']) $(s).hidden = s !== id; }
+function pickCat() {
+  const pool = CATS.filter(c => c.id !== S.lastCat);
+  S.cat = pool[Math.floor(Math.random() * pool.length)];
+  S.lastCat = S.cat.id;
+}
+function drawTitle() {
+  const c = S.cat;
+  $('bossImg').src = imgSrc(c); $('bossName').textContent = c.name; $('bossReal').textContent = c.real;
+  const played = num('played'), wins = num('wins');
+  $('titleStat').textContent = played ? `擼過 ${played} 次・全破 ${wins} 次` : '';
+}
+
+function startRun() {
+  ensureAudio();
+  S.lv = 0; S.passed = 0; S.outcome = ''; S.stopAt = 0;
+  $('catImg').src = imgSrc(S.cat); $('nameTag').textContent = `主子：${S.cat.name}`;
+  [...$('dots').children].forEach(d => { d.className = ''; });
+  show('playScreen');
+  readyLevel();
+}
+
+function readyLevel() {
+  const L = LEVELS[S.lv];
+  S.phase = 'ready'; S.v = 0;
+  $('lvChip').textContent = `第 ${S.lv + 1} 關｜摸${L.part}`;
+  [...$('dots').children].forEach((d, k) => d.classList.toggle('now', k === S.lv));
+  $('zone').style.left = L.lo + '%'; $('zone').style.width = (L.hi - L.lo) + '%';
+  $('danger').style.left = L.hi + '%';
+  $('pressBtn').textContent = `按住・摸${L.part}`; $('pressBtn').disabled = false;
+  setStatus(L.tip);
+  $('claws').classList.remove('on'); $('flash').className = 'flash';
+  $('banner').className = 'banner';
+  render();
+}
+
+function setStatus(t, warn = false) { $('status').textContent = t; $('status').className = 'status' + (warn ? ' warn' : ''); }
+
+// 爽度和綠區的關係 → 貓咪的心情
+function mood(v, L) {
+  if (v > L.hi) return 'danger';
+  if (v >= L.lo) return 'bliss';
+  if (v >= 50) return 'purr';
+  return 'calm';
+}
+const FACE = {
+  calm:   ['😌', '淡定瞇眼中…'],
+  purr:   ['😺', '嗯…好像有點爽'],
+  bliss:  ['😻', '陶醉中…耳朵微微往後折'],
+  danger: ['🙀', '瞳孔放大！'],
+};
+
+// 每一格畫面都照目前的爽度畫一次
+function render() {
+  const L = LEVELS[S.lv], v = S.v, m = mood(v, L), holding = S.phase === 'hold';
+  $('fill').style.width = v + '%'; $('needle').style.left = v + '%';
+  const covered = L.trick === 'paw' && holding && v >= 50;           // 第 3 關：衝到 50% 貓掌伸出來遮住爽度條
+  $('paw').classList.toggle('on', covered);
+  $('pct').textContent = covered ? '??%' : Math.floor(v) + '%';
+  const cat = $('cat');
+  cat.classList.toggle('purr', holding && (m === 'purr' || m === 'bliss'));
+  cat.classList.toggle('tremble', holding && (m === 'danger' || (L.trick === 'ears' && v >= 50)));
+  cat.classList.toggle('bliss', holding && m === 'bliss');
+  cat.classList.toggle('danger', holding && m === 'danger');
+  $('flash').classList.toggle('on', holding && m === 'danger');
+  if (holding) {
+    $('say').hidden = false; $('sayFace').textContent = FACE[m][0]; $('sayText').textContent = FACE[m][1];
+    if (m === 'danger') setStatus('⚠️ 理智線即將斷裂', true);
+    else if (L.trick === 'ears' && v >= 50) setStatus('✈️ 飛機耳警告！主子開始不耐煩', true);
+    else if (covered) setStatus('🐾 貓掌擋住了！看表情憑感覺', false);
+    else setStatus(m === 'bliss' ? '就是現在…？' : '擼擼擼…', false);
+    purrSet(v);
+  } else if (S.phase === 'ready') {
+    $('say').hidden = true;
+  }
+}
+
+// ================= 按住、放手 =================
+function startHold(e) {
+  if (S.phase !== 'ready') return;
+  e.preventDefault();
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+  ensureAudio();
+  const L = LEVELS[S.lv];
+  S.phase = 'hold'; S.v = 0; S.heartT = 0;
+  S.speed = Array.isArray(L.speed) ? rand(L.speed) : L.speed;
+  S.nextChange = rand(CHANGE_EVERY);
+  $('pressBtn').classList.add('down');
+  purrStart();
+}
+function release() {
+  if (S.phase !== 'hold') return;
+  $('pressBtn').classList.remove('down');
+  purrStop();
+  judge(S.v);
+}
+const rand = ([a, b]) => a + Math.random() * (b - a);
+
+function judge(v) {
+  const L = LEVELS[S.lv];
+  S.phase = 'judge'; S.stopAt = Math.min(100, Math.round(v)); S.sat = satisfaction(v, L);
+  $('pressBtn').disabled = true;
+  render();
+  if (v < L.lo) return fail('early');
+  if (v <= L.hi) return pass();
+  return fail('bite');
+}
+function pass() {
+  S.passed++;
+  $('dots').children[S.lv].className = 'ok';
+  const last = S.lv === LEVELS.length - 1;
+  banner(last ? `😻 摸完肚子還活著！滿意度 ${S.sat}%` : `過關！滿意度 ${S.sat}%`, false);
+  $('say').hidden = false; $('sayFace').textContent = '😻'; $('sayText').textContent = '呼嚕嚕…';
+  setStatus(last ? '奇蹟出現了' : '下一關更難…', false);
+  if (last) { SFX.win(); S.outcome = 'win'; setTimeout(finish, 1400); }
+  else { SFX.ding(); setTimeout(() => { S.lv++; readyLevel(); }, 1200); }
+}
+function fail(type) {
+  S.outcome = type;
+  $('dots').children[S.lv].className = 'bad';
+  if (type === 'early') {
+    SFX.meh();
+    banner(`主子：就這樣？（滿意度 ${S.sat}%）`, true);
+    $('say').hidden = false; $('sayFace').textContent = '😒'; $('sayText').textContent = '敷衍。';
+    setStatus('太早放手了', true);
+  } else {
+    SFX.bite();
+    banner('🦷 主子暴走咬人！', true);
+    $('say').hidden = false; $('sayFace').textContent = '😾'; $('sayText').textContent = '哈——！';
+    setStatus('太晚放手了', true);
+    // 兩道貓爪劃下來（第一道馬上、第二道 0.14 秒後，CSS 控制），第二道落下時畫面大力震一下＋紅光＋手機震動
+    $('claws').classList.remove('on'); void $('claws').offsetWidth; $('claws').classList.add('on');
+    setTimeout(() => {
+      $('flash').className = 'flash hit';
+      $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake');
+      if (navigator.vibrate) try { navigator.vibrate(220); } catch {}   // 一下長震（iPhone 的 Safari 不支援震動，沒反應是正常的）
+    }, 140);
+    setTimeout(() => { if ($('flash').classList.contains('hit')) $('flash').className = 'flash'; }, 760);   // 紅光閃一下就退
+  }
+  setTimeout(finish, 1500);
+}
+function banner(t, bad) { const b = $('banner'); b.textContent = t; b.className = 'banner on' + (bad ? ' bad' : ''); }
+
+// 放手的地方：手指離開貓咪或按鈕都算（setPointerCapture 讓手指滑出去也收得到）
+for (const el of [$('stage'), $('pressBtn')]) {
+  el.addEventListener('pointerdown', startHold);
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+  el.addEventListener('lostpointercapture', release);
+}
+document.addEventListener('contextmenu', e => e.preventDefault());   // 長按不跳選單
+
+// ================= 主迴圈 =================
+function step(dt) {
+  if (S.phase !== 'hold') return;
+  const L = LEVELS[S.lv];
+  if (Array.isArray(L.speed)) { S.nextChange -= dt; if (S.nextChange <= 0) { S.speed = rand(L.speed); S.nextChange = rand(CHANGE_EVERY); } }
+  S.v += S.speed * dt;
+  S.heartT -= dt;
+  if (S.heartT <= 0 && S.v < L.hi) { spawnHeart(); S.heartT = Math.max(0.12, 0.5 - S.v * 0.004); }
+  if (S.v >= 100) { S.v = 100; $('pressBtn').classList.remove('down'); purrStop(); judge(100.1); return; }   // 衝爆 100%：強制暴走
+  render();
+}
+function spawnHeart() {
+  const h = document.createElement('span');
+  h.className = 'heart'; h.textContent = S.v > 60 ? '💗' : '❤️';
+  h.style.left = (30 + Math.random() * 40) + '%'; h.style.top = (38 + Math.random() * 20) + '%';
+  $('hearts').appendChild(h); setTimeout(() => h.remove(), 1300);
+}
+let last = performance.now();
+const FREEZE = { on: false };   // 測試截圖用：on＝true 時時間不走（遊戲本身不會用到）
+function loop(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!FREEZE.on) step(dt); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+// ================= 結算卡 =================
+function finish() {
+  S.phase = 'result';
+  $('flash').className = 'flash'; $('app').classList.remove('shake'); $('claws').classList.remove('on');   // 結算畫面不要帶著紅光和爪痕
+  store.set('played', num('played') + 1);
+  if (S.outcome === 'win') store.set('wins', num('wins') + 1);
+  store.set('best', Math.max(num('best'), S.passed));
+  const L = LEVELS[S.lv];
+  const pool = TITLES[S.outcome], [title, raw] = pool[Math.floor(Math.random() * pool.length)];
+  const comment = raw.replace('{部位}', L.part);
+  $('rPart').textContent = `摸${L.part}・主子滿意度`;
+  $('rPct').textContent = S.sat;
+  $('rLv').textContent = S.passed;
+  $('rTitle').textContent = `「${title}」`;
+  $('rCmt').textContent = comment;
+  $('rCat').textContent = `真實的${S.cat.name}`; $('rReal').textContent = S.cat.real;
+  $('mediaImg').src = imgSrc(S.cat);
+  $('rStamp').textContent = S.outcome === 'win' ? '👑' : S.outcome === 'bite' ? '🦷' : '💨';
+  $('mediaTag').hidden = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const d = new Date(); $('rDate').textContent = `${d.getMonth() + 1}/${d.getDate()}`;
+  // 分享文案 → Threads（用真正的 <a> 連結：手機和 App 內建瀏覽器才不會擋）
+  const url = GAME_URL || (location.origin + location.pathname);
+  const text = S.outcome === 'win'
+    ? `我在《擼貓拆彈》挑戰摸主子肚子，主子滿意度 ${S.sat}%，獲得「${title}」稱號！你也來試試能活幾秒👇 ${url}`
+    : `我在《擼貓拆彈》挑戰摸主子${L.part}，主子滿意度只有 ${S.sat}%，獲得「${title}」稱號……你也來試試能活幾秒👇 ${url}`;
+  $('shareBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
+  show('resultScreen');
+}
+
+// ================= 按鈕 =================
+$('startBtn').onclick = startRun;
+$('swapBtn').onclick = () => { pickCat(); drawTitle(); };
+$('againBtn').onclick = () => { pickCat(); startRun(); };
+$('homeBtn').onclick = () => { pickCat(); drawTitle(); show('titleScreen'); S.phase = 'title'; };
+
+// 開始：先把貓圖都載好（每張十幾 KB），抽今天的主子
+CATS.forEach(c => { const im = new Image(); im.src = imgSrc(c); });
+{ const im = new Image(); im.src = 'img/fx/claw.webp'; }   // 爪痕也先載好，第一次被咬才不會慢半拍
+pickCat(); drawTitle(); drawMute(); show('titleScreen');
+// 給測試用
+window.__lumao = { S, step, LEVELS, startHold, release, FREEZE, satisfaction };
+})();
+</script>
+</body>
+</html>
