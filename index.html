@@ -172,13 +172,26 @@ button{cursor:pointer}
 .stamp small{margin-top:.6cqw;font-size:2.4cqw;font-weight:900}
 .stamp.s{color:#c98a12;border-color:#c98a12}
 @keyframes stampin{from{scale:2.2;opacity:0}to{scale:1;opacity:1}}
-/* ===== 媒體框 16:9：之後換成 2 秒結算彩蛋短片 =====
+/* ===== 媒體框 16:9：放這一局的貓照片（全破是三貓合照）。2026-12-02 決定先不做結算短片；之後要做的話 =====
    換法：把 <img id="mediaImg"> 換成 <video id="mediaVid" src="video/結局.mp4" autoplay muted loop playsinline></video>
    （video 的 CSS 跟 img 一樣：width/height 100%、object-fit:cover） */
 .media{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 75%,#ffd9b8,#ffeedd);border:2px solid #f3d6b9;display:grid;place-items:center}
 .media img,.media video{width:94%;height:92%;object-fit:contain}
-.media .mtag{position:absolute;left:6px;bottom:6px;padding:0 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-size:2.6cqw;font-weight:700}
-.media .mtag[hidden]{display:none}
+.media img[hidden]{display:none}
+/* 全破合照：這一輪的三位主子並排，第 3 關魔王站中間、最大、在最上層；第 1、2 關站左右、小一點，用負邊距靠攏
+   每隻都是連結（新分頁開貓窩介紹），照片底部壓一個名字膠囊。每隻的寬高由 JS 照照片比例算（groupSizes），躺著的貓當魔王也會是最大的 */
+.group{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 1% 3%}
+.group[hidden]{display:none}
+.group a{position:relative;flex:none;display:block;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.group a.l{margin-right:-2.5%;z-index:1}
+.group a.r{margin-left:-2.5%;z-index:1}
+.group a.boss{z-index:3}
+.group a:active{transform:scale(.96)}
+.group a img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 6px rgba(70,45,25,.28))}
+.group .nm{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);padding:.4cqw 2.2cqw;border-radius:999px;background:rgba(59,42,30,.86);color:#fff;font-size:3cqw;font-weight:900;line-height:1.4;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.group a.boss .nm{background:var(--o);font-size:3.4cqw}
+.media-hint{margin:-.6cqw 0 0;text-align:center;font-size:3.2cqw;font-weight:800;color:var(--soft)}
+.media-hint[hidden]{display:none}
 .ttl-row{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap;text-align:center}
 .ttl{font-size:6.6cqw;font-weight:900;line-height:1.2}
 .newtag{padding:.4cqw 2cqw;border-radius:999px;background:#ff4d6d;color:#fff;font-size:3.2cqw;font-weight:900;animation:blink .7s steps(2) infinite}
@@ -192,9 +205,32 @@ button{cursor:pointer}
 .card .count{padding-top:1.5cqw;border-top:1.5px dashed #ecd2b6;font-size:3.6cqw;font-weight:900;text-align:center}
 .card .disc{font-size:2.8cqw}
 .row{display:flex;gap:8px}
-.row .btn{flex:1;font-size:15px;padding:12px 6px}
+.row .btn{flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px;line-height:1.3;padding:12px 6px}
+.row .btn .nw{white-space:nowrap}   /* 「【貓名】」不要被拆成兩行 */
+.btn[hidden]{display:none}
 .links{display:flex;justify-content:center;gap:16px}
 .links button{border:0;background:none;color:var(--o-dk);font-weight:800;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+
+/* ===== 戰報圖：截圖區塊（.capturing 只加在截圖用的複本上，畫面上看不到） ===== */
+#share-capture-area{flex:none}
+#share-capture-area.capturing{padding:14px;background:#f2dcc3}
+.wm{display:none}
+.capturing .wm{display:block;margin-top:.5cqw;text-align:center;line-height:1.5}
+.capturing .wm b{display:block;font-size:3.4cqw;font-weight:900;color:var(--o-dk)}
+.capturing .wm small{display:block;font-size:2.8cqw;font-weight:700;color:var(--faint)}
+.capturing .media-hint,.capturing .group .ar{display:none}
+/* 戰報圖彈窗 */
+.sheet.shot .shot-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--card)}
+.shot-wait{margin:30px 0;text-align:center;font-weight:900;color:var(--soft);line-height:1.6}
+.shot-wait[hidden],#shotImg[hidden],.shot-tip[hidden],.shot-copied[hidden]{display:none}
+/* 全站關掉了長按選單和圖片拖曳（防誤觸），戰報圖要打開，才能長按「儲存影像」 */
+#shotImg{display:block;max-width:100%;max-height:56vh;max-height:56dvh;margin:0 auto;border-radius:10px;box-shadow:0 6px 16px rgba(70,45,25,.2);
+  pointer-events:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;-webkit-user-drag:auto}
+.shot-tip{margin:0;text-align:center;font-size:14px;font-weight:900;color:var(--o-dk)}
+.shot-btns{display:flex;gap:8px}
+.shot-btns .btn{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.3;padding:12px 6px}
+.shot-btns .btn:disabled{opacity:.5}
+.shot-copied{margin:0;text-align:center;font-size:13px;font-weight:800;color:var(--ok);line-height:1.5}
 
 /* ===== 擼貓手帳（彈窗）：稱號成就／貓窩主子名冊 ===== */
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:calc(var(--top) + 10px) 10px calc(var(--bot) + 10px);background:rgba(40,25,15,.5)}
@@ -355,24 +391,29 @@ button{cursor:pointer}
   <!-- ===== 結算畫面 ===== -->
   <section class="screen" id="resultScreen" hidden>
     <div class="result">
+      <!-- 截圖區塊：產生戰報圖時只畫這一塊（按鈕都在外面，點擊提示截圖時藏起來、底部浮水印截圖時才出現） -->
+      <div id="share-capture-area">
       <div class="card" id="card">
         <div class="stamp" id="stamp"><b id="grade">S</b><small id="err"></small></div>
         <div class="card-top"><span>🐾 擼貓拆彈・戰績</span><span id="rDate"></span></div>
         <div class="media" id="media">
-          <!-- ===== 媒體框：之後換成 2 秒結算彩蛋 MP4（換法見上面 CSS 的註解） ===== -->
+          <!-- ===== 媒體框：這一局的貓照片／全破三貓合照（之後要放短片，換法見上面 CSS 的註解） ===== -->
           <img id="mediaImg" alt="">
-          <span class="mtag" id="mediaTag" hidden>🎬 結算彩蛋短片預留</span>
+          <div class="group" id="mediaGroup" hidden></div>
         </div>
+        <p class="media-hint" id="mediaHint" hidden>👆 點擊主子照片認識本尊</p>
         <div class="ttl-row"><span class="ttl" id="rTitle"></span><span class="newtag" id="rNew" hidden>✨ NEW!</span></div>
         <div class="cmt" id="rCmt"></div>
         <div class="data" id="rData"></div>
         <div class="extra" id="rExtra" hidden></div>
         <div class="count" id="rCount"></div>
         <p class="disc">※ 這只是遊戲，不代表貓咪性格</p>
+        <div class="wm"><b>🐾 主子摸摸耐受度：擼貓拆彈｜日日暖暖貓之窩</b><small id="wmUrl"></small></div>
+      </div>
       </div>
       <button class="btn" type="button" id="againBtn">再擼一次</button>
       <div class="row">
-        <a class="btn threads" id="shareBtn" target="_blank" rel="noopener">曬戰績到 Threads</a>
+        <button class="btn threads" type="button" id="shotBtn">📸 產生炫耀戰報圖</button>
         <a class="btn ghost" id="meetBtn" target="_blank" rel="noopener">🏠 認識本尊</a>
       </div>
       <div class="links"><button type="button" id="dexBtn2">📒 擼貓手帳</button><button type="button" id="homeBtn">回首頁</button></div>
@@ -393,6 +434,23 @@ button{cursor:pointer}
     <p class="t-word" id="tWord"></p>
     <div class="t-ladder"><div class="t-cells" id="tCells"></div><div class="t-track"><i id="tFill"></i></div></div>
     <p class="t-tap" id="tTap">點一下看戰績</p>
+  </div>
+</div>
+
+<!-- ===== 戰報圖彈窗：結算卡轉成 PNG 圖，長按儲存／下載或分享／帶文案去 Threads ===== -->
+<div class="modal" id="shotModal" hidden>
+  <div class="sheet shot">
+    <header><h3>📸 炫耀戰報圖</h3><button class="x" type="button" id="shotClose" aria-label="關閉">×</button></header>
+    <div class="shot-body">
+      <p class="shot-wait" id="shotWait">戰報圖產生中…</p>
+      <img id="shotImg" alt="擼貓拆彈戰報圖" hidden>
+      <p class="shot-tip" id="shotTip" hidden>👆 長按上方戰報圖「儲存影像」，再到 Threads 貼上炫耀！</p>
+      <div class="shot-btns">
+        <button class="btn ghost" type="button" id="dlBtn" disabled>📥 下載圖片</button>
+        <a class="btn threads" id="thBtn" target="_blank" rel="noopener">🧵 帶戰績文案去 Threads</a>
+      </div>
+      <p class="shot-copied" id="shotCopied" hidden>✅ 戰績文案和網址已複製，到 Threads 可以直接貼上；記得把剛存的戰報圖加進去</p>
+    </div>
   </div>
 </div>
 
@@ -788,7 +846,7 @@ function render() {
   $('pct').textContent = covered ? '??.?%' : f1(v) + '%';
   if (!holding) return;
   const m = moodOf(v);
-  if (m !== S.mood) { S.mood = m; say(m); }
+  if (m !== S.mood) { S.mood = m; say(m); if (BUZZ[m]) buzz(BUZZ[m]); }
   const stage = $('stage'), box = $('catbox');
   stage.classList.toggle('holding', true);
   stage.classList.toggle('green', m === 'green');
@@ -824,6 +882,9 @@ function release() {
   judge(S.v);
 }
 const rand = ([a, b]) => a + Math.random() * (b - a);
+// 手機震動（iPhone 的 Safari 不支援，會自動略過）：進綠區短震一下、衝進紅區急促震動、被咬長震
+const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch {} };
+const BUZZ = { green: 30, red: [35, 45, 35, 45, 35, 45, 35], bite: 200 };
 
 // 一次按壓結算：記錄、判定、稱號
 function judge(raw) {
@@ -868,6 +929,7 @@ function pass() {
   const last = S.lv === LEVELS.length - 1, r = S.res[S.res.length - 1];
   $('dots').children[S.lv].className = 'ok';
   banner(last ? `😻 摸完肚子還活著！滿意度 ${r.sat}%` : `過關！滿意度 ${r.sat}%`, false);
+  $('pressBtn').textContent = last ? '主子打分數中…' : '準備下一位主子…';   // 過場時按鈕已經停用（judge 裡），換字讓人知道不用連按；下一關 readyLevel 會改回來
   say('green');
   setStatus(last ? '奇蹟出現了' : '下一關，換下一位主子…', false);
   if (last) { SFX.win(); S.outcome = 'win'; setTimeout(finish, 1400); }
@@ -891,7 +953,7 @@ function fail(type) {
     setTimeout(() => {
       $('flash').className = 'flash hit';
       $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake');
-      if (navigator.vibrate) try { navigator.vibrate(220); } catch {}   // iPhone 的 Safari 不支援震動
+      buzz(BUZZ.bite);
     }, 140);
     setTimeout(() => { $('flash').className = 'flash'; }, 760);
   }
@@ -906,7 +968,7 @@ for (const el of [$('stage'), $('pressBtn')]) {
   el.addEventListener('pointercancel', release);
   el.addEventListener('lostpointercapture', release);
 }
-document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('contextmenu', e => { if (e.target.id !== 'shotImg') e.preventDefault(); });   // 防誤觸；戰報圖要能長按儲存
 
 // ================= 主迴圈 =================
 function step(dt) {
@@ -959,6 +1021,15 @@ function mainTitle() {
   return { air: 'air', close: 'close', closeLate: 'close', coward: 'coward', board: 'board', burst: 'burst' }[k];
 }
 
+// 合照裡三隻的大小（媒體框寬的 %、高的 %）：照「面積」分配，魔王的面積是兩側的 1/0.55 倍，
+// 再整體縮放到放得進框（魔王最高 94%、兩側最高 82%、三隻加起來扣掉靠攏的重疊不超過 98%）。順序：左、魔王、右
+function groupSizes(cats) {
+  const FH = 56.25, area = [0.55, 1, 0.55], maxH = [0.82, 0.94, 0.82], OVERLAP = 5;
+  const u = cats.map((c, i) => { const r = c.size[0] / c.size[1]; return { w: Math.sqrt(area[i] * r), h: Math.sqrt(area[i] / r) }; });
+  let k = (98 + OVERLAP) / u.reduce((s, x) => s + x.w, 0);
+  u.forEach((x, i) => { k = Math.min(k, maxH[i] * FH / x.h); });
+  return u.map(x => ({ w: r1(x.w * k), h: r1(x.h * k / FH * 100) }));
+}
 function finish() {
   $('flash').className = 'flash'; $('app').classList.remove('shake'); $('claws').classList.remove('on');
   store.set('played', num('played') + 1);
@@ -983,16 +1054,23 @@ function finish() {
   $('rExtra').textContent = extra.length ? '本局還解鎖：' + extra.map(id => `${TITLE[id].icon} ${TITLE[id].name}`).join('、') : '';
   const st = getStats(), cs = st.cats[cat.id] || { n: 0 };
   $('rCount').textContent = `【${cat.name}】已被你嚕了 ${cs.n} 次`;
-  $('mediaImg').src = cat.img;
-  $('mediaTag').hidden = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // 媒體框：全破＝三位主子合照（每隻點了開介紹，底下的「認識本尊」按鈕拿掉）；沒全破＝最後那一隻（被咬就是兇手）
+  const win = S.outcome === 'win';
+  $('mediaImg').hidden = win; $('mediaGroup').hidden = !win; $('mediaHint').hidden = !win; $('meetBtn').hidden = win;
+  if (win) {
+    const [a, b, boss] = S.res.map(r => CAT[r.cat]), trio = [[a, 'l'], [boss, 'boss'], [b, 'r']], sz = groupSizes(trio.map(([c]) => c));
+    $('mediaGroup').innerHTML = trio.map(([c, cls], i) =>
+      `<a class="${cls}" href="${c.url}" target="_blank" rel="noopener" aria-label="認識${esc(c.name)}" style="width:${sz[i].w}%;height:${sz[i].h}%"><img src="${c.img}" alt="${esc(c.name)}"><span class="nm">${esc(c.name)}<span class="ar"> ↗</span></span></a>`).join('');
+  } else { $('mediaGroup').innerHTML = ''; $('mediaImg').src = cat.img; }
   const d = new Date(); $('rDate').textContent = `${d.getMonth() + 1}/${d.getDate()}`;
   // 分享到 Threads：評級、稱號、貓名、收集了幾個稱號、遊戲網址（用真正的 <a>，手機和 App 內建瀏覽器才不會擋）
   const url = GAME_URL || (location.origin + location.pathname);
   const n = Object.keys(getTitles()).length;
   const text = `我在《擼貓拆彈》${D.label}模式拿到 ${score} 分「${grade}」評級，最後摸的是${cat.name}的${L.part}，獲得稱號「${T.name}」！已收集 ${n} 個稱號，你也來試試能活幾秒👇 ${url}`;
-  $('shareBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
+  S.shareText = text; S.shareGrade = grade;
+  $('thBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
   $('meetBtn').href = cat.url;
-  $('meetBtn').textContent = cat.home ? `🎉 ${cat.name}已找到家` : `🏠 認識${cat.name}本尊`;
+  $('meetBtn').innerHTML = cat.home ? `🎉 ${esc(cat.name)}已找到家` : S.outcome === 'bite' ? `🏠 帶走這隻兇手<span class="nw">【${esc(cat.name)}】</span>` : `🏠 認識${esc(cat.name)}本尊`;   // 已經找到家的貓不能「帶走」
   startTally(score);     // 先演計分，演完才出結算卡
 }
 
@@ -1099,6 +1177,86 @@ $('tally').addEventListener('pointerdown', () => {
   else if (TL.t > TL.endAt - T_HOLD + 0.35) endTally();          // 定格 0.35 秒後才收點擊，避免連點直接跳過
 });
 
+// ================= 戰報圖：結算卡 → PNG（html2canvas） =================
+// html2canvas 按下「產生炫耀戰報圖」才從 jsDelivr 載入（約 45 KB），不拖慢開場；載不到就請玩家直接截圖。
+// html2canvas 畫不出來的幾件事，在它複製出來的畫面（onclone）上先處理掉：
+//   動畫（印章蓋下、NEW 閃爍）一律停在最後的樣子；印章的 rotate 屬性它不認，改用 transform；
+//   圖片的 object-fit 它不支援（會被拉長），換成同大小、background-size:contain 的背景圖。貓圖都在同網站，畫布不會被跨域污染變空白。
+const H2C_URL = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+let h2cLoading = null, shot = null;
+function loadH2C() {
+  if (window.html2canvas) return Promise.resolve(window.html2canvas);
+  return h2cLoading = h2cLoading || new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = H2C_URL; sc.async = true;
+    sc.onload = () => window.html2canvas ? ok(window.html2canvas) : no(new Error('html2canvas'));
+    sc.onerror = () => { h2cLoading = null; sc.remove(); no(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+}
+const GAME_HOST = (document.querySelector('meta[property="og:url"]')?.content || location.href).replace(/^https?:\/\//, '').replace(/\/$/, '');
+function prepCapture(doc) {
+  const st = doc.createElement('style');
+  st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
+  doc.head.appendChild(st);
+  const area = doc.getElementById('share-capture-area');
+  area.classList.add('capturing');
+  doc.getElementById('wmUrl').textContent = GAME_HOST;
+  const stamp = doc.getElementById('stamp'); stamp.style.rotate = 'none'; stamp.style.transform = 'rotate(-14deg)';
+  const orig = [...document.querySelectorAll('#share-capture-area img')];
+  [...area.querySelectorAll('img')].forEach((im, k) => {
+    const r = im.getBoundingClientRect(), o = orig[k];
+    if (!r.width || !r.height || !o) return;
+    const pos = doc.defaultView.getComputedStyle(im).objectPosition || '50% 50%';
+    const d = doc.createElement('div');
+    d.style.cssText = `display:block;flex:none;width:${r.width}px;height:${r.height}px;background:url("${o.currentSrc || o.src}") ${pos} / contain no-repeat`;
+    im.replaceWith(d);
+  });
+}
+async function makeShot() {
+  shot = null;
+  $('shotModal').hidden = false; $('shotWait').hidden = false; $('shotWait').textContent = '戰報圖產生中…';
+  $('shotImg').hidden = true; $('shotTip').hidden = true; $('shotCopied').hidden = true; $('dlBtn').disabled = true;
+  try {
+    const h2c = await loadH2C();
+    const area = $('share-capture-area');
+    await Promise.all([...area.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
+    const canvas = await h2c(area, { scale: 2, backgroundColor: '#FDF6EC', logging: false, onclone: prepCapture });
+    const url = canvas.toDataURL('image/png');
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const d = new Date(), name = `擼貓拆彈戰報-${S.shareGrade || ''}-${d.getMonth() + 1}${String(d.getDate()).padStart(2, '0')}.png`;
+    shot = { url, name, file: blob ? new File([blob], name, { type: 'image/png' }) : null };
+    $('shotImg').src = url; $('shotImg').hidden = false; $('shotTip').hidden = false; $('shotWait').hidden = true; $('dlBtn').disabled = false;
+  } catch (e) {
+    $('shotWait').textContent = '戰報圖做不出來（可能是網路擋住了截圖工具）😿 請直接用手機截圖這張結算卡。';
+  }
+}
+// 📥 下載圖片：手機、平板優先叫系統分享（可以存相簿、傳給朋友）；電腦或不支援的直接下載 PNG
+async function saveShot() {
+  if (!shot) return;
+  const f = shot.file;
+  if (f && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], title: '擼貓拆彈戰報' }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }      // 玩家自己關掉分享選單就不再下載
+  }
+  const a = document.createElement('a'); a.href = shot.url; a.download = shot.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+// 🧵 帶戰績文案去 Threads：文案＋網址複製到剪貼簿（發文頁本來就會帶入文字，複製是保險），連結本身開 Threads 發文頁
+function copyText(t) {
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = t; ta.readOnly = true;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;-webkit-user-select:text;user-select:text';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove();
+  };
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(fallback); return; } } catch {}
+  fallback();
+}
+$('shotBtn').onclick = makeShot;
+$('dlBtn').onclick = saveShot;
+$('thBtn').addEventListener('click', () => { if (S.shareText) copyText(S.shareText); $('shotCopied').hidden = false; });
+$('shotClose').onclick = () => { $('shotModal').hidden = true; };
+$('shotModal').onclick = e => { if (e.target === $('shotModal')) $('shotModal').hidden = true; };
+
 // ================= 擼貓手帳：稱號成就／貓窩主子名冊 =================
 let dexTab = 'A';
 function openDex(tab = dexTab) {
@@ -1130,7 +1288,7 @@ $('tabB').onclick = () => openDex('B');
 $('dexClose').onclick = () => { $('dexModal').hidden = true; };
 $('dexModal').onclick = e => { if (e.target === $('dexModal')) $('dexModal').hidden = true; };
 for (const id of ['dexBtn0', 'dexBtn', 'dexBtn2']) $(id).onclick = () => { if (S.phase === 'hold') return; openDex(); };
-addEventListener('keydown', e => { if (e.key === 'Escape') $('dexModal').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('dexModal').hidden = true; $('shotModal').hidden = true; } });
 
 // ================= 跟貓窩官網同步送養狀態（不擋開場：讀到了才套用，影響下一次抽貓） =================
 // 官網 data/cats.js：cats＝等家、adopted＝找到家；官網上找不到的（下架）就不再抽到
@@ -1152,7 +1310,7 @@ function loadSite() {
 
 // ================= 按鈕 =================
 $('startBtn').onclick = startRun;
-$('againBtn').onclick = startRun;
+$('againBtn').onclick = () => { $('shotModal').hidden = true; startRun(); };
 $('homeBtn').onclick = () => { S.phase = 'title'; drawTitle(); show('titleScreen'); };
 $('dexBtn2').onclick = () => openDex();
 
