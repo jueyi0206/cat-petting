@@ -16,6 +16,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FDF6EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🐾%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#FDF6EC;--ink:#3b2a1e;--soft:#7a6252;--faint:#a8927f;--line:#ead8c4;--card:#fff;
@@ -54,15 +55,29 @@ button{cursor:pointer}
 .disc{margin:0;color:var(--faint);font-size:12px;line-height:1.5;text-align:center}
 
 /* ===== 開始畫面 ===== */
+#titleScreen{position:relative}
+.title-mute{position:absolute;right:0;top:0;z-index:2}
 .title{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:12px;text-align:center}
 .title .kicker{margin:0;color:var(--soft);font-weight:800;letter-spacing:.08em}
 .title h1{margin:-6px 0 0;font-size:clamp(34px,11vw,48px);letter-spacing:.06em;line-height:1.1}
-.boxes{display:flex;justify-content:center;gap:14px;font-size:44px;line-height:1}
-.boxes span{animation:boxhop 1.6s ease-in-out infinite}
-.boxes span:nth-child(2){animation-delay:.2s}.boxes span:nth-child(3){animation-delay:.4s}
+.boxes{display:flex;justify-content:center;align-items:flex-end;gap:12px;height:62px}
+.boxes .mys{position:relative;display:grid;place-items:center;width:76px;height:62px}
+.boxes .mys img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:brightness(0);opacity:.78}   /* 直的、扁的貓都塞進同一個框 */
+.boxes .mys b{position:absolute;inset:0;display:grid;place-items:center;padding-top:8px;color:#fff;font-size:26px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.boxes .mys{animation:boxhop 1.6s ease-in-out infinite}
+.boxes .mys:nth-child(2){animation-delay:.2s}.boxes .mys:nth-child(3){animation-delay:.4s}
 @keyframes boxhop{0%,70%,100%{translate:0 0}80%{translate:0 -8px;rotate:-6deg}90%{translate:0 0;rotate:4deg}}
 .rules{margin:0;padding:10px 14px 10px 30px;border-radius:16px;background:#fff9f2;border:1.5px dashed var(--line);text-align:left;color:var(--soft);font-size:14px;line-height:1.7}
 .rules b{color:var(--ink)}
+/* 矮的手機（iPhone SE 375×667 之類）：開始畫面縮一點，免責聲明和底下的連結不用捲就看得到 */
+@media (max-height:760px){
+  .title{gap:8px}
+  .title h1{font-size:clamp(30px,9.5vw,40px)}
+  .boxes{height:50px}.boxes .mys{width:62px;height:50px}.boxes .mys b{font-size:22px}
+  .rules{padding:8px 12px 8px 28px;font-size:13.5px;line-height:1.55}
+  .diff button{padding:7px 2px}
+  #startBtn{padding:11px}
+}
 .stat{color:var(--soft);font-size:13px;font-weight:700}
 /* 全網總被嚕次數：開始畫面的小徽章、結算卡（戰報圖）上的一行 */
 .gbadge{align-self:center;margin:-2px 0 0;padding:4px 14px;border-radius:999px;background:#fff;border:1.5px solid #f3cfae;color:var(--o-dk);font-size:14px;font-weight:900;box-shadow:0 2px 0 #f3dcc5}
@@ -136,7 +151,16 @@ button{cursor:pointer}
 /* 只套在貓照片本身（catbox 的直接子元素），不要套到手的圖 */
 .catbox>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(70,45,25,.25));transform-origin:50% 90%;transition:filter .25s}
 .catbox.rub>img{animation:purr .16s ease-in-out infinite}
+.catbox.rub.heat-2>img{animation:purr2 .11s ease-in-out infinite}
+.catbox.rub.heat-3>img{animation:purr3 .08s ease-in-out infinite}
 .catbox.bliss>img{animation:squish .5s cubic-bezier(.3,1.6,.5,1) infinite}
+.catbox.bliss.edge>img{animation:squish .34s cubic-bezier(.3,1.6,.5,1) infinite,jitter .07s linear infinite}
+@keyframes purr2{0%,100%{translate:0 0}50%{translate:1px 2.5px}}
+@keyframes purr3{0%,100%{translate:-1px 0}25%{translate:1.5px 3px}75%{translate:-1.5px 1.5px}}
+@keyframes jitter{0%{translate:-2px 0}50%{translate:2px -1px}100%{translate:-2px 0}}
+.warn{position:absolute;z-index:3;translate:-50% -130%;font-size:clamp(24px,8cqw,38px);font-weight:900;color:#e2402f;text-shadow:0 2px 0 #fff;animation:warnpop .32s ease-in-out infinite alternate}
+.warn[hidden]{display:none}
+@keyframes warnpop{from{scale:.9;rotate:-8deg}to{scale:1.15;rotate:8deg}}
 .catbox.rage>img{animation:rage .055s linear infinite;scale:1.07}
 .catbox.gray>img{filter:grayscale(100%) drop-shadow(0 12px 10px rgba(0,0,0,.2))}
 @keyframes purr{0%,100%{translate:0 0}50%{translate:0 1.5px}}
@@ -294,6 +318,8 @@ button{cursor:pointer}
 .mate .lvl{align-self:flex-start;padding:0 8px;border-radius:999px;background:#fff1c8;font-weight:900}
 .mate a{color:var(--o-dk);font-weight:900;text-decoration:none}
 .mate .home{color:var(--ok);font-weight:900}
+.mate .play-cat{margin-top:4px;padding:6px 4px;border:0;border-radius:10px;background:var(--o);color:#fff;font-size:13px;font-weight:900}
+.mate .play-cat:active{background:var(--o-dk)}
 /* ===== 計分演出（結算卡之前）：主子打分數中… → 分數往上跳、貓臉等級條一格格亮 → 停在最終等級
    節奏參考「計分條跑一遍再定格」的做法；造型用貓窩自己的：暖色放射底、7 張貓臉（img/fx/face-*.webp，tools/做貓臉.py 切的） ===== */
 .tally{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(2.4cqw,1.6cqh);
@@ -354,7 +380,7 @@ button{cursor:pointer}
 .t-track i{position:absolute;inset:0;border-radius:999px;background:linear-gradient(90deg,#a99a8e 0%,#6f9bd1 22%,#9b8bc4 38%,#5fb38a 52%,#f0a63a 68%,#ff7043 84%,#f7b500 100%);clip-path:inset(0 100% 0 0)}
 .t-tap{margin:0;font-size:min(3.8cqw,2.4cqh);font-weight:900;color:var(--soft);opacity:0}
 .t-tap.on{opacity:1;animation:blink 1.1s steps(2) infinite .8s}
-@media (prefers-reduced-motion:reduce){.boxes span,.catbox>img,.target,.hand,.pt,#app.shake,.stage.red .vignette,.stage.red .speed,.newtag,.tally .burst,.t-calc i,.t-big,.t-big b,.t-big img,.t-big::before,.tp,.t-cell img,.t-tap.on,.angel-ph .cloud{animation:none!important}.claws.on .claw{animation:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){.boxes .mys,.warn,.catbox>img,.target,.hand,.pt,#app.shake,.stage.red .vignette,.stage.red .speed,.newtag,.tally .burst,.t-calc i,.t-big,.t-big b,.t-big img,.t-big::before,.tp,.t-cell img,.t-tap.on,.angel-ph .cloud{animation:none!important}.claws.on .claw{animation:none;clip-path:none}}
 </style>
 </head>
 <body>
@@ -362,14 +388,15 @@ button{cursor:pointer}
 
   <!-- ===== 開始畫面 ===== -->
   <section class="screen" id="titleScreen">
+    <button class="icon title-mute" type="button" id="muteBtn0" aria-label="靜音">🔊</button>
     <div class="title">
       <p class="kicker">主子摸摸耐受度</p>
       <h1>擼貓拆彈</h1>
-      <div class="boxes" aria-hidden="true"><span>🎁</span><span>🎁</span><span>🎁</span></div>
+      <div class="boxes" id="boxes" aria-hidden="true"></div>
       <p class="stat" style="margin:-4px 0 0">三關三位主子，開始才揭曉是誰</p>
       <p class="gbadge" id="gBadge" hidden>🐾 全網貓咪已被嚕 <b id="gCount"></b> 次</p>
       <ol class="rules">
-        <li><b>按住</b>貓身上的<b style="color:var(--o)">虛線圈圈</b>或下面的橘色大按鈕開始擼</li>
+        <li><b>按住</b>貓身上的<b style="color:var(--o)">虛線圈圈</b>或橘色按鈕開始擼</li>
         <li>呼嚕爽度進到<b style="color:var(--ok)">綠色區</b>就<b>放手</b></li>
         <li>太早放：主子嫌你敷衍；太晚放：<b style="color:var(--bad)">被咬</b></li>
         <li>下巴 → 頭頂 → 肚子（魔王關），每隻貓性格不同、綠區位置也不同</li>
@@ -415,6 +442,7 @@ button{cursor:pointer}
           <i class="target" id="target"></i>
           <span class="hand" id="hand" hidden><img src="img/fx/hand.webp" alt=""></span>
           <span class="gloom" id="gloom" hidden>|||</span>
+          <span class="warn" id="warn" hidden>‼</span>
           <div class="fx" id="fx"></div>
         </div>
       </div>
@@ -818,8 +846,8 @@ const SFX = {
     else { [392, 370, 349].forEach((f, k) => tone(f, 0.24, 'sawtooth', 0.05, k * 0.26)); tone(330, 0.8, 'sawtooth', 0.05, 0.78, 240); }   // F：哇哇哇哇～
   },
 };
-function drawMute() { $('muteBtn').textContent = muted ? '🔇' : '🔊'; $('muteBtn').setAttribute('aria-label', muted ? '開啟聲音' : '靜音'); }
-$('muteBtn').onclick = () => { muted = !muted; store.set('muted', muted); if (muted) purrStop(); else ensureAudio(); drawMute(); };
+function drawMute() { for (const id of ['muteBtn', 'muteBtn0']) { $(id).textContent = muted ? '🔇' : '🔊'; $(id).setAttribute('aria-label', muted ? '開啟聲音' : '靜音'); } }
+for (const id of ['muteBtn', 'muteBtn0']) $(id).onclick = () => { muted = !muted; store.set('muted', muted); if (muted) purrStop(); else ensureAudio(); drawMute(); };   // 開始畫面也能先關聲音
 
 // ================= 滿意度＋判定 =================
 // 滿意度：放手的位置越接近綠區正中間越滿意（綠區正中間 100%、邊緣 80%，太早離綠區 40 個百分點歸零、太晚衝到 100% 歸零）
@@ -889,17 +917,18 @@ function preload(id) { if (!id || loaded.has(id)) return; loaded.add(id); const 
 
 // 盲盒抽貓：每輪抽 3 隻不重複的貓依序當關主
 // noBelly 的貓（例：奶油不會翻肚）不會被排到第 3 關摸肚子
-function drawCats() {
-  const pool = avail().map(c => c.id);
+function drawCats(first) {
+  const pool = avail().map(c => c.id).filter(id => id !== first);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  if (first && CAT[first]) pool.unshift(first);                     // 手帳點「再找牠玩」：第 1 關就是牠
   if (CAT[pool[2]]?.noBelly) { const k = pool.findIndex((id, i) => i > 2 && !CAT[id].noBelly); if (k > 0) [pool[2], pool[k]] = [pool[k], pool[2]]; }
   return pool.slice(0, 3);
 }
 
-function startRun() {
+function startRun(first) {
   ensureAudio();
   LEVELS = levelsOf(S.diff);
-  S.cats = drawCats(); S.lv = 0; S.res = []; S.outcome = ''; S.fresh = [];
+  S.cats = drawCats(typeof first === 'string' ? first : null); S.lv = 0; S.res = []; S.outcome = ''; S.fresh = [];
   $('tally').hidden = true;
   setTimeout(loadFaces, 1500);                        // 計分畫面的貓臉：開局後再慢慢載
   [...$('dots').children].forEach(d => { d.className = ''; });
@@ -918,7 +947,7 @@ function setCat() {
   for (const el of [$('target'), $('hand')]) { el.style.left = x + '%'; el.style.top = y + '%'; }
   $('hand').classList.toggle('flip', x > 62);        // 部位靠右：手從左下伸過來
   const [hx, hy] = cat.spots.head;
-  $('gloom').style.left = hx + '%'; $('gloom').style.top = hy + '%';
+  for (const id of ['gloom', 'warn']) { $(id).style.left = hx + '%'; $(id).style.top = hy + '%'; }   // 頭頂上：三條線、‼
   // 遇見這隻貓了（主子名冊解鎖）
   const st = getStats();
   if (!st.met.includes(cat.id)) { st.met.push(cat.id); store.set('stats', st); }
@@ -937,7 +966,8 @@ function readyLevel() {
   setStatus(`${P(cat).emoji} ${P(cat).label}・綠區 ${f1(S.Z.lo)}～${f1(S.Z.hi)}%｜${L.tip}`);
   say('idle');
   $('claws').classList.remove('on'); $('flash').className = 'flash'; $('banner').className = 'banner';
-  $('catbox').className = 'catbox'; $('target').hidden = false; $('hand').hidden = true; $('gloom').hidden = true;
+  $('catbox').className = 'catbox'; $('target').hidden = false; $('hand').hidden = true; $('gloom').hidden = true; $('warn').hidden = true; S.edge = false;
+  $('banner').textContent = '';   // 上一關的結果字卡清掉，不留在畫面裡
   $('stage').className = 'stage';
   render();
 }
@@ -980,6 +1010,11 @@ function render() {
   stage.classList.toggle('red', m === 'red');
   box.classList.toggle('rub', m === 'hold');
   box.classList.toggle('bliss', m === 'green');
+  // 看貓就知道快爆了（2026-12-02）：集氣時越接近綠區抖得越兇；綠區後半段一邊爽一邊發抖、頭上冒「‼」，再下去就紅區
+  const heat = m !== 'hold' ? 0 : v < S.Z.lo * 0.5 ? 1 : v < S.Z.lo * 0.85 ? 2 : 3;
+  for (let k = 1; k <= 3; k++) box.classList.toggle('heat-' + k, heat === k);
+  const edge = m === 'green' && v >= S.Z.c + (S.Z.hi - S.Z.c) * 0.35;
+  box.classList.toggle('edge', edge); $('warn').hidden = !edge; S.edge = edge;
   box.classList.toggle('rage', m === 'red' || (L.trick === 'ears' && v >= S.Z.trickAt && m !== 'green'));
   if (m === 'red') setStatus('⚠️ 理智線即將斷裂', true);
   else if (L.trick === 'ears' && v >= S.Z.trickAt) setStatus('✈️ 飛機耳警告！主子開始不耐煩', true);
@@ -1113,7 +1148,7 @@ function step(dt) {
 function particle() {
   const el = document.createElement('span'), red = S.v > S.Z.hi;
   el.className = 'pt';
-  el.textContent = red ? '💢' : Math.random() < 0.6 ? '💖' : '呼嚕~';
+  el.textContent = red ? '💢' : S.edge ? (Math.random() < 0.6 ? '💦' : '‼') : Math.random() < 0.6 ? '💖' : '呼嚕~';   // 快到紅區噴汗
   if (red) el.style.color = '#d23a2c';
   const t = $('target');
   el.style.left = `calc(${t.style.left} + ${(Math.random() - 0.5) * 30}%)`; el.style.top = `calc(${t.style.top} + ${(Math.random() - 0.5) * 16}%)`;
@@ -1439,6 +1474,7 @@ function openDex(tab = dexTab) {
       return `<div class="mate${c.status === 'angel' ? ' is-angel' : ''}"><div class="ph"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}${tag}</b>`
         + `<span class="pers">遊戲性格：${P(c).emoji} ${esc(P(c).label)}</span><span class="real">真實的牠：${esc(c.real)}</span>`
         + `<span>被嚕 ${s.n} 次（成功 ${s.ok}／被咬 ${s.bite}）</span><span class="lvl">${lvl}</span>`
+        + `<button type="button" class="play-cat" data-play="${c.id}">🐾 再找牠玩</button>`
         + (c.status === 'angel' ? `<span class="angel-note">${esc(angelNote(c))}</span>`
             + (c.memorial ? `<a href="${esc(c.memorial)}" target="_blank" rel="noopener" class="angel">🌈 看牠的紀念貼文</a>` : `<a href="${WAITING_URL}" target="_blank" rel="noopener" class="angel">看看現在還在等家的夥伴 →</a>`)
           : c.status === 'adopted' ? `<a href="${c.url}" target="_blank" rel="noopener" class="home">🎉 已找到家・看牠的故事</a>`
@@ -1448,6 +1484,10 @@ function openDex(tab = dexTab) {
   $('dexModal').hidden = false;
 }
 $('tabA').onclick = () => openDex('A');
+$('tabBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-play]'); if (!b || S.phase === 'hold' || S.phase === 'tally') return;
+  $('dexModal').hidden = true; $('shotModal').hidden = true; startRun(b.dataset.play);
+});
 $('tabB').onclick = () => openDex('B');
 $('dexClose').onclick = () => { $('dexModal').hidden = true; };
 $('dexModal').onclick = e => { if (e.target === $('dexModal')) $('dexModal').hidden = true; };
@@ -1487,6 +1527,12 @@ $('againBtn').onclick = () => { $('shotModal').hidden = true; startRun(); };
 $('homeBtn').onclick = () => { S.phase = 'title'; drawTitle(); show('titleScreen'); };
 $('dexBtn2').onclick = () => openDex();
 
+// 開始畫面：隨機三隻主子的黑色剪影＋問號（盲盒，開始才揭曉是誰）
+function drawBoxes() {
+  const pool = avail().slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  $('boxes').innerHTML = pool.slice(0, 3).map(c => `<span class="mys"><img src="${c.img}" alt=""><b>?</b></span>`).join('');
+}
+drawBoxes();
 drawTitle(); drawMute(); show('titleScreen');
 loadGlobal();
 for (const src of ['img/fx/claw.webp', 'img/fx/hand.webp']) { const im = new Image(); im.src = src; }   // 爪痕、手先載好，第一次用到才不會慢半拍
