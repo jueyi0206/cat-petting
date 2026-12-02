@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>主子摸摸耐受度：擼貓拆彈｜日日暖暖貓之窩</title>
-<meta name="description" content="按住摸貓，爽度進綠區就放手！太早嫌你敷衍，太晚小心被咬。三關三位主子，收集稱號、解鎖貓窩主子名冊。主子都是日日暖暖貓之窩的真實貓咪。">
+<title>主子摸摸耐受度：擼貓拆彈｜日日暖暖中途貓窩</title>
+<meta name="description" content="按住摸貓，爽度進綠區就放手！太早嫌你敷衍，太晚小心被咬。三關三位主子，收集稱號、解鎖貓窩主子名冊。主子都是日日暖暖中途貓窩的真實貓咪。">
 <!-- 分享到 Threads／FB／LINE 時的預覽（圖片要寫完整網址） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="主子摸摸耐受度：擼貓拆彈">
@@ -40,6 +40,16 @@ button{cursor:pointer}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--o-dk)}
 .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .btn.threads{background:#111;box-shadow:0 6px 0 #000}
+/* 追蹤開發志工的 Threads @maowo_ayi（2026-12-02：遊戲導回 Threads，玩過的人才找得到我們）＋貓窩官網、社群總入口 */
+.chip.follow{background:#111;border-color:#111;color:#fff;text-decoration:none}
+.follow-bar{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 12px;border-radius:16px;background:#fff;border:2px solid #111;color:#111;text-decoration:none;text-align:center;line-height:1.35;box-shadow:0 3px 0 #111}
+.follow-bar:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.follow-bar b{font-size:15px;font-weight:900}
+.follow-bar small{font-size:12px;font-weight:700;color:var(--soft)}
+.cw-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:12px;font-weight:800}
+.cw-links a{color:var(--soft);text-decoration:none;white-space:nowrap}
+.cw-links a:active{color:var(--o-dk)}
+.cw-links.in-sheet{padding:8px 10px;background:var(--card);border-top:1.5px solid var(--line)}
 .chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:900;white-space:nowrap}
 .disc{margin:0;color:var(--faint);font-size:12px;line-height:1.5;text-align:center}
 
@@ -183,7 +193,7 @@ button{cursor:pointer}
    換法：把 <img id="mediaImg"> 換成 <video id="mediaVid" src="video/結局.mp4" autoplay muted loop playsinline></video>
    （video 的 CSS 跟 img 一樣：width/height 100%、object-fit:cover） */
 .media{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 75%,#ffd9b8,#ffeedd);border:2px solid #f3d6b9;display:grid;place-items:center}
-.media img,.media video{width:94%;height:92%;object-fit:contain}
+.media>img,.media>video{position:absolute;left:3%;top:4%;width:94%;height:92%;object-fit:contain}   /* 絕對定位：百分比高度才算得準，直的照片（例：奧迪）才不會被切掉 */
 .media img[hidden]{display:none}
 /* 全破合照：這一輪的三位主子並排，第 3 關魔王站中間、最大、在最上層；第 1、2 關站左右、小一點，用負邊距靠攏
    每隻都是連結（新分頁開貓窩介紹），照片底部壓一個名字膠囊。每隻的寬高由 JS 照照片比例算（groupSizes），躺著的貓當魔王也會是最大的 */
@@ -371,9 +381,10 @@ button{cursor:pointer}
       </div>
       <p class="diff-desc" id="diffDesc"></p>
       <button class="btn" type="button" id="startBtn">開始擼貓</button>
-      <div style="display:flex;justify-content:center;gap:8px"><button class="chip" type="button" id="dexBtn0">📒 擼貓手帳</button></div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="chip" type="button" id="dexBtn0">📒 擼貓手帳</button><a class="chip follow" href="https://www.threads.com/@maowo_ayi" target="_blank" rel="noopener">🧵 追蹤開發志工 Threads</a></div>
       <div class="stat" id="titleStat"></div>
       <p class="disc">※ 這只是遊戲，貓咪在遊戲裡的性格和反應不代表牠們真實的性格。</p>
+      <nav class="cw-links" aria-label="日日暖暖中途貓窩"><a href="https://catwarmhouse.org/" target="_blank" rel="noopener">🏠 貓窩官網</a><a href="https://catwarmhouse.org/games.html" target="_blank" rel="noopener">🎮 更多貓窩小遊戲</a><a href="https://www.instagram.com/catwarmhouse/" target="_blank" rel="noopener">📷 貓窩 IG</a><a href="https://www.threads.com/@catwarmhouse" target="_blank" rel="noopener">🧵 貓窩 Threads</a></nav>
     </div>
   </section>
 
@@ -433,7 +444,7 @@ button{cursor:pointer}
         <div class="count" id="rCount"></div>
         <div class="gcount" id="rGlobal" hidden>🐾 全網貓咪已被嚕 <b id="rGlobalN"></b> 次</div>
         <p class="disc">※ 這只是遊戲，不代表貓咪性格</p>
-        <div class="wm"><b>🐾 主子摸摸耐受度：擼貓拆彈｜日日暖暖貓之窩</b><small id="wmUrl"></small></div>
+        <div class="wm"><b>🐾 主子摸摸耐受度：擼貓拆彈｜日日暖暖中途貓窩</b><small id="wmUrl"></small></div>
       </div>
       </div>
       <button class="btn" type="button" id="againBtn">再擼一次</button>
@@ -441,7 +452,9 @@ button{cursor:pointer}
         <button class="btn threads" type="button" id="shotBtn">📸 產生炫耀戰報圖</button>
         <a class="btn ghost" id="meetBtn" target="_blank" rel="noopener">🏠 認識本尊</a>
       </div>
+      <a class="follow-bar" href="https://www.threads.com/@maowo_ayi" target="_blank" rel="noopener"><b>🧵 追蹤開發志工 Threads @maowo_ayi</b><small>新遊戲、許願新稱號都會在這裡公布</small></a>
       <div class="links"><button type="button" id="dexBtn2">📒 擼貓手帳</button><button type="button" id="homeBtn">回首頁</button></div>
+      <nav class="cw-links" aria-label="日日暖暖中途貓窩"><a href="https://catwarmhouse.org/" target="_blank" rel="noopener">🏠 貓窩官網</a><a href="https://catwarmhouse.org/games.html" target="_blank" rel="noopener">🎮 更多貓窩小遊戲</a><a href="https://www.instagram.com/catwarmhouse/" target="_blank" rel="noopener">📷 貓窩 IG</a><a href="https://www.threads.com/@catwarmhouse" target="_blank" rel="noopener">🧵 貓窩 Threads</a></nav>
     </div>
   </section>
 
@@ -500,6 +513,7 @@ button{cursor:pointer}
       <button type="button" role="tab" id="tabB" aria-selected="false"></button>
     </div>
     <div class="tabbody" id="tabBody"></div>
+    <nav class="cw-links in-sheet" aria-label="日日暖暖中途貓窩"><a href="https://catwarmhouse.org/" target="_blank" rel="noopener">🏠 貓窩官網</a><a href="https://catwarmhouse.org/games.html" target="_blank" rel="noopener">🎮 更多貓窩小遊戲</a><a href="https://www.instagram.com/catwarmhouse/" target="_blank" rel="noopener">📷 貓窩 IG</a><a href="https://www.threads.com/@catwarmhouse" target="_blank" rel="noopener">🧵 貓窩 Threads</a></nav>
   </div>
 </div>
 
@@ -582,7 +596,7 @@ const PERSONALITIES = {
 };
 
 // ================= 全貓窩資料庫 =================
-// 主子都是日日暖暖貓之窩的真實貓咪；照片是官網的去背沙龍照（img/cats/）。
+// 主子都是日日暖暖中途貓窩的真實貓咪；照片是官網的去背沙龍照（img/cats/）。
 // personality＝遊戲性格（照牠真實個性最接近的那一型分配，出處寫在後面註解）；real＝牠真實的個性（認養海報／官網原文）
 // spots＝下巴、頭頂、肚子在照片上的位置（照片寬、高的 %）；size＝照片寬高（px，排版用，不用等圖載完）
 // home＝已經找到家（官網在「找到家的貓」）；官網那邊之後有變動會自動同步（見 loadSite）
@@ -644,7 +658,7 @@ const CATS_DATA = [
 //   waiting＝等家中、adopted＝已找到家：開場自動跟官網同步，不用手改（官網上找不到的＝下架，不再抽到）
 //   angel＝去雲端當小天使：貓窩告知後，在那隻貓那一行手動加 status: 'angel'（有紀念貼文的話再加 memorial: '貼文網址'）。
 //          手動標了 angel 就一直留在遊戲裡，官網下架也不會消失；結算、名冊的文字自動換成懷念的說法（不用「過世」這類字眼）
-const angelNote = c => `【${c.name}】已經去彩虹橋當快樂的小天使了，但牠永遠是日日暖暖貓之窩的一份子。謝謝你在遊戲裡又陪牠玩了一次！`;
+const angelNote = c => `【${c.name}】已經去彩虹橋當快樂的小天使了，但牠永遠是日日暖暖中途貓窩的一份子。謝謝你在遊戲裡又陪牠玩了一次！`;
 const WAITING_URL = `${SITE}/cats.html`;   // 小天使卡片底下「看看現在還在等家的夥伴」
 const CAT = Object.fromEntries(CATS_DATA.map(c => [c.id, c]));
 const P = c => PERSONALITIES[c.personality];
@@ -1181,7 +1195,11 @@ function finish() {
   // 分享到 Threads：評級、稱號、貓名、收集了幾個稱號、遊戲網址（用真正的 <a>，手機和 App 內建瀏覽器才不會擋）
   const url = GAME_URL || (location.origin + location.pathname);
   const n = Object.keys(getTitles()).length;
-  const text = `我在《擼貓拆彈》${D.label}模式拿到 ${score} 分「${grade}」評級，最後摸的是${cat.name}的${L.part}，獲得稱號「${T.name}」！已收集 ${n} 個稱號，你也來試試能活幾秒👇 ${url}`;
+  // 這一局遇到、還在等家的貓（找到家、小天使不寫），補一句幫牠們導流
+  const waiting = [...new Set(S.res.map(r => r.cat))].map(id => CAT[id]).filter(c => c.status === 'waiting').map(c => c.name);
+  const wait = waiting.length ? `今天陪我玩的${waiting.join('、')}還在等一個家🏠 ` : '';
+  const text = `我在《擼貓拆彈》${D.label}模式拿到 ${score} 分「${grade}」評級，最後摸的是${cat.name}的${L.part}，獲得稱號「${T.name}」！${wait}你也來試試能活幾秒👇 ${url}
+#日日暖暖中途貓窩 #領養代替購買 @maowo_ayi`;
   S.shareText = text; S.shareGrade = grade;
   $('thBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
   // 底部按鈕照這隻貓的狀態換說法：等家＝認識本尊／被咬就「帶走這隻兇手」；找到家＝恭喜；小天使＝懷念（被咬是笑中帶淚版）
@@ -1319,7 +1337,7 @@ function prepCapture(doc) {
   doc.head.appendChild(st);
   const area = doc.getElementById('share-capture-area');
   area.classList.add('capturing');
-  doc.getElementById('wmUrl').textContent = GAME_HOST;
+  doc.getElementById('wmUrl').textContent = `${GAME_HOST}　Threads @maowo_ayi`;
   const stamp = doc.getElementById('stamp'); stamp.style.rotate = 'none'; stamp.style.transform = 'rotate(-14deg)';
   const orig = [...document.querySelectorAll('#share-capture-area img')];
   [...area.querySelectorAll('img')].forEach((im, k) => {
