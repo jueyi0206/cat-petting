@@ -1234,7 +1234,7 @@ function finish() {
   const waiting = [...new Set(S.res.map(r => r.cat))].map(id => CAT[id]).filter(c => c.status === 'waiting').map(c => c.name);
   const wait = waiting.length ? `今天陪我玩的${waiting.join('、')}還在等一個家🏠 ` : '';
   const text = `我在《擼貓拆彈》${D.label}模式拿到 ${score} 分「${grade}」評級，最後摸的是${cat.name}的${L.part}，獲得稱號「${T.name}」！${wait}你也來試試能活幾秒👇 ${url}
-#日日暖暖中途貓窩 #領養代替購買 @maowo_ayi`;
+#擼貓拆彈 日日暖暖中途貓窩・領養代替購買 @maowo_ayi`;   // Threads 一則只算一個標籤：用遊戲專屬的 #擼貓拆彈，所有玩家的戰報都集中在同一個標籤底下；貓窩名字放正文一樣搜得到
   S.shareText = text; S.shareGrade = grade;
   $('thBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
   // 底部按鈕照這隻貓的狀態換說法：等家＝認識本尊／被咬就「帶走這隻兇手」；找到家＝恭喜；小天使＝懷念（被咬是笑中帶淚版）
