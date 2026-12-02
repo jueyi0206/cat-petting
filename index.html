@@ -133,9 +133,10 @@ button{cursor:pointer}
 @keyframes squish{0%,100%{scale:1 1}30%{scale:1.05 .94}60%{scale:.97 1.04}}
 @keyframes rage{0%{translate:-3px 1px}25%{translate:3px -2px}50%{translate:-2px -1px}75%{translate:3px 2px}100%{translate:-3px 1px}}
 /* 目標圈＋搓動的手掌 */
-.target{position:absolute;z-index:2;width:26%;aspect-ratio:1;border:3px dashed var(--o);border-radius:50%;translate:-50% -50%;background:rgba(255,255,255,.18);animation:tpulse 1.1s ease-in-out infinite}
+.target{position:absolute;z-index:2;cursor:pointer;width:26%;aspect-ratio:1;border:3px dashed var(--o);border-radius:50%;translate:-50% -50%;background:rgba(255,255,255,.18);animation:tpulse 1.1s ease-in-out infinite}
 .target[hidden],.hand[hidden],.gloom[hidden]{display:none}
 @keyframes tpulse{50%{scale:1.12}}
+.target::before{content:"";position:absolute;inset:-14px;border-radius:50%}   /* 圈圈外面多 14px 也算按到，手指比較好按 */
 /* 手：img/fx/hand.webp（Gemini 生的綠底圖，用 tools/去綠幕.py --keep-small 去背，留著搓動的弧線）
    .hand 是一個沒有大小的點，放在要摸的部位上；圖的指尖（圖片的 11%, 15%）對準這個點。
    搓動＝這個點左右來回、以指尖為軸微微轉動。部位靠照片右邊時加 .flip，手改從左下伸過來，才不會跑出畫面 */
@@ -358,7 +359,7 @@ button{cursor:pointer}
       <p class="stat" style="margin:-4px 0 0">三關三位主子，開始才揭曉是誰</p>
       <p class="gbadge" id="gBadge" hidden>🐾 全網貓咪已被嚕 <b id="gCount"></b> 次</p>
       <ol class="rules">
-        <li><b>按住</b>貓咪或下面的大按鈕開始擼</li>
+        <li><b>按住</b>貓身上的<b style="color:var(--o)">虛線圈圈</b>或下面的橘色大按鈕開始擼</li>
         <li>呼嚕爽度進到<b style="color:var(--ok)">綠色區</b>就<b>放手</b></li>
         <li>太早放：主子嫌你敷衍；太晚放：<b style="color:var(--bad)">被咬</b></li>
         <li>下巴 → 頭頂 → 肚子（魔王關），每隻貓性格不同、綠區位置也不同</li>
@@ -1073,8 +1074,9 @@ function fail(type) {
 }
 function banner(t, bad) { const b = $('banner'); b.textContent = t; b.className = 'banner on' + (bad ? ' bad' : ''); }
 
-// 按住的地方：底部大按鈕或直接按貓（舞台）；手指滑出去也算放手
-for (const el of [$('stage'), $('pressBtn')]) {
+// 按住的地方：只有貓身上的虛線圈圈和底部的橘色大按鈕（2026-12-02 瑞億要求，原本整個舞台都能按）
+// 按下去會鎖定這根手指（pointer capture），手指滑出圈圈也不會中斷，放開才算
+for (const el of [$('target'), $('pressBtn')]) {
   el.addEventListener('pointerdown', startHold);
   el.addEventListener('pointerup', release);
   el.addEventListener('pointercancel', release);
