@@ -54,6 +54,12 @@ button{cursor:pointer}
 .rules{margin:0;padding:10px 14px 10px 30px;border-radius:16px;background:#fff9f2;border:1.5px dashed var(--line);text-align:left;color:var(--soft);font-size:14px;line-height:1.7}
 .rules b{color:var(--ink)}
 .stat{color:var(--soft);font-size:13px;font-weight:700}
+/* 全網總被嚕次數：開始畫面的小徽章、結算卡（戰報圖）上的一行 */
+.gbadge{align-self:center;margin:-2px 0 0;padding:4px 14px;border-radius:999px;background:#fff;border:1.5px solid #f3cfae;color:var(--o-dk);font-size:14px;font-weight:900;box-shadow:0 2px 0 #f3dcc5}
+.gbadge[hidden],.gcount[hidden]{display:none}
+.gbadge b,.gcount b{font-variant-numeric:tabular-nums;display:inline-block}
+.bump{animation:bump .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{from{scale:1.35;color:#e0577a}}
 /* 難易度：三顆並排，選中的變白底 */
 .diff{display:flex;gap:4px;padding:4px;border-radius:16px;background:#f1e2cf}
 .diff button{flex:1;padding:9px 2px;border:0;border-radius:12px;background:transparent;font-size:15px;font-weight:900;color:var(--soft);white-space:nowrap}
@@ -203,6 +209,7 @@ button{cursor:pointer}
 .extra{font-size:3.3cqw;color:var(--o-dk);font-weight:900;text-align:center}
 .extra[hidden]{display:none}
 .card .count{padding-top:1.5cqw;border-top:1.5px dashed #ecd2b6;font-size:3.6cqw;font-weight:900;text-align:center}
+.card .gcount{margin-top:-1cqw;font-size:3.3cqw;font-weight:900;text-align:center;color:var(--o-dk)}
 .card .disc{font-size:2.8cqw}
 .row{display:flex;gap:8px}
 .row .btn{flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px;line-height:1.3;padding:12px 6px}
@@ -231,6 +238,21 @@ button{cursor:pointer}
 .shot-btns .btn{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.3;padding:12px 6px}
 .shot-btns .btn:disabled{opacity:.5}
 .shot-copied{margin:0;text-align:center;font-size:13px;font-weight:800;color:var(--ok);line-height:1.5}
+
+/* ===== 小天使：懷念小卡、名冊的柔和標籤 ===== */
+.angel-sheet .angel-body{display:flex;flex-direction:column;gap:12px;padding:16px;background:linear-gradient(180deg,#e9f3ff,#fff6fb);text-align:center}
+.angel-ph{position:relative;display:grid;place-items:center;height:180px}
+.angel-ph img{max-width:78%;max-height:170px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(90,120,170,.25))}
+.angel-ph .cloud{position:absolute;font-size:34px;opacity:.85;animation:float 3.2s ease-in-out infinite alternate}
+.angel-ph .c1{left:6%;top:8%}.angel-ph .c2{right:8%;top:30%;font-size:26px;animation-delay:-1.4s}
+@keyframes float{to{translate:10px -6px}}
+.angel-txt{margin:0;color:var(--soft);font-size:15px;font-weight:800;line-height:1.7}
+.mate .st{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:900;vertical-align:2px}
+.mate .st.angel{background:#e7f0ff;color:#5a74b8}
+.mate .st.home{background:#e4f5ea;color:var(--ok)}
+.mate.is-angel{background:linear-gradient(180deg,#f2f7ff,#fffaf3)}
+.mate .angel-note{color:#5a74b8;font-weight:700}
+.mate .angel{color:#5a74b8;font-weight:900;text-decoration:none}
 
 /* ===== 擼貓手帳（彈窗）：稱號成就／貓窩主子名冊 ===== */
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:calc(var(--top) + 10px) 10px calc(var(--bot) + 10px);background:rgba(40,25,15,.5)}
@@ -321,7 +343,7 @@ button{cursor:pointer}
 .t-track i{position:absolute;inset:0;border-radius:999px;background:linear-gradient(90deg,#a99a8e 0%,#6f9bd1 22%,#9b8bc4 38%,#5fb38a 52%,#f0a63a 68%,#ff7043 84%,#f7b500 100%);clip-path:inset(0 100% 0 0)}
 .t-tap{margin:0;font-size:min(3.8cqw,2.4cqh);font-weight:900;color:var(--soft);opacity:0}
 .t-tap.on{opacity:1;animation:blink 1.1s steps(2) infinite .8s}
-@media (prefers-reduced-motion:reduce){.boxes span,.catbox>img,.target,.hand,.pt,#app.shake,.stage.red .vignette,.stage.red .speed,.newtag,.tally .burst,.t-calc i,.t-big,.t-big b,.t-big img,.t-big::before,.tp,.t-cell img,.t-tap.on{animation:none!important}.claws.on .claw{animation:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){.boxes span,.catbox>img,.target,.hand,.pt,#app.shake,.stage.red .vignette,.stage.red .speed,.newtag,.tally .burst,.t-calc i,.t-big,.t-big b,.t-big img,.t-big::before,.tp,.t-cell img,.t-tap.on,.angel-ph .cloud{animation:none!important}.claws.on .claw{animation:none;clip-path:none}}
 </style>
 </head>
 <body>
@@ -334,6 +356,7 @@ button{cursor:pointer}
       <h1>擼貓拆彈</h1>
       <div class="boxes" aria-hidden="true"><span>🎁</span><span>🎁</span><span>🎁</span></div>
       <p class="stat" style="margin:-4px 0 0">三關三位主子，開始才揭曉是誰</p>
+      <p class="gbadge" id="gBadge" hidden>🐾 全網貓咪已被嚕 <b id="gCount"></b> 次</p>
       <ol class="rules">
         <li><b>按住</b>貓咪或下面的大按鈕開始擼</li>
         <li>呼嚕爽度進到<b style="color:var(--ok)">綠色區</b>就<b>放手</b></li>
@@ -407,6 +430,7 @@ button{cursor:pointer}
         <div class="data" id="rData"></div>
         <div class="extra" id="rExtra" hidden></div>
         <div class="count" id="rCount"></div>
+        <div class="gcount" id="rGlobal" hidden>🐾 全網貓咪已被嚕 <b id="rGlobalN"></b> 次</div>
         <p class="disc">※ 這只是遊戲，不代表貓咪性格</p>
         <div class="wm"><b>🐾 主子摸摸耐受度：擼貓拆彈｜日日暖暖貓之窩</b><small id="wmUrl"></small></div>
       </div>
@@ -454,6 +478,18 @@ button{cursor:pointer}
   </div>
 </div>
 
+<!-- ===== 小天使懷念小卡：小天使貓咪沒有紀念貼文時，點結算按鈕／合照會跳這張 ===== -->
+<div class="modal" id="angelModal" hidden>
+  <div class="sheet angel-sheet">
+    <header><h3 id="angelTitle"></h3><button class="x" type="button" id="angelClose" aria-label="關閉">×</button></header>
+    <div class="angel-body">
+      <div class="angel-ph"><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><img id="angelImg" alt=""></div>
+      <p class="angel-txt" id="angelTxt"></p>
+      <a class="btn" id="angelMore" target="_blank" rel="noopener">看看現在還在等家的夥伴 →</a>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 擼貓手帳（彈窗）：稱號成就＋主子名冊，之後要加別的分頁也放這裡 ===== -->
 <div class="modal" id="dexModal" hidden>
   <div class="sheet">
@@ -468,6 +504,9 @@ button{cursor:pointer}
 
 <script>
 'use strict';
+// ===== 設定：全網總被嚕次數（Google Apps Script 網頁應用程式的網址，長得像 https://script.google.com/macros/s/……/exec）=====
+// 後端程式和部署步驟：tools/全網計數器_Code.gs、企劃.md「全網總被嚕次數」。沒填或讀不到就不顯示，遊戲照常玩。
+const GAS_COUNTER_URL = "https://script.google.com/macros/s/AKfycbyzDxbJUanaNFuFRe_EjE_khZK5ifcc5U4jEZNfVmnYIOwdjYJeS1Sc8DzZwCF0UlDi/exec";
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -557,13 +596,55 @@ const CATS_DATA = [
   { id: 'baobao',     name: '寶寶',   personality: 'tsundere', size: [278, 255], spots: { chin: [32, 58], head: [30, 10], belly: [55, 80] }, real: '特級隱士：專注觀察，保持距離美感。' },                          // 海報
   { id: 'heimeigui',  name: '黑玫瑰', personality: 'tsundere', size: [366, 194], spots: { chin: [79, 56], head: [80, 18], belly: [50, 76] }, real: '蒙面 I 型俠女：吃飯慢，擅長在角落觀察，極度機警。' },            // 海報
   { id: 'mile',       name: '米樂',   personality: 'tsundere', size: [400, 246], spots: { chin: [86, 68], head: [83, 30], belly: [50, 78] }, real: '閃電秘密客：膽小、機警、擅觀察。' },                            // 海報
-  { id: 'jinbao',     name: '進寶',   personality: 'demon',    size: [383, 239], spots: { chin: [17, 56], head: [20, 9],  belly: [52, 70] }, real: '官網：「脾氣古怪情緒切換快，偶爾討摸享受、低吼時請勿靠近。」', home: true },   // 官網個性欄位（已找到家）
+  { id: 'jinbao',     name: '進寶',   personality: 'demon',    size: [383, 239], spots: { chin: [17, 56], head: [20, 9],  belly: [52, 70] }, real: '官網：「脾氣古怪情緒切換快，偶爾討摸享受、低吼時請勿靠近。」', status: 'adopted' },   // 官網個性欄位（已找到家）
   { id: 'heimuer',    name: '黑木耳', personality: 'derp',     size: [400, 319], spots: { chin: [87, 36], head: [87, 9],  belly: [52, 56] }, real: '頑皮傻妞：自帶白色脖圍，著迷玩具，吃飯超快。' },                // 海報稱號「頑皮傻妞」
   { id: 'bruce',      name: '布魯斯', personality: 'derp',     size: [353, 203], spots: { chin: [66, 56], head: [66, 10], belly: [42, 68] }, real: '正氣大哥：身軀纖長，私底下最愛咬塑膠袋。' },                    // 海報
   { id: 'xiaohu',     name: '小虎',   personality: 'derp',     size: [400, 171], spots: { chin: [13, 62], head: [16, 22], belly: [55, 66] }, real: '白短襪文青男：睡到自然醒，再默默清盤。' },                      // 海報
   { id: 'qiumei',     name: '秋妹',   personality: 'derp',     size: [400, 356], spots: { chin: [52, 60], head: [36, 20], belly: [36, 80] }, real: '食量佳，較為膽小，喜歡趴趴姿。' },                              // 海報
-  { id: 'corona',     name: '可樂娜', personality: 'derp',     size: [306, 336], spots: { chin: [72, 42], head: [72, 12], belly: [72, 66] }, real: '官網：「緩緩步伐，靜靜探索，乖乖吃喝，穩穩陪伴。」', home: true },   // 官網故事（已找到家）
-].map(c => ({ img: `img/cats/${c.id}.webp`, url: `${SITE}/cat/${c.id}.html`, home: false, gone: false, ...c }));
+  { id: 'corona',     name: '可樂娜', personality: 'derp',     size: [306, 336], spots: { chin: [72, 42], head: [72, 12], belly: [72, 66] }, real: '官網：「緩緩步伐，靜靜探索，乖乖吃喝，穩穩陪伴。」', status: 'adopted' },   // 官網故事（已找到家）
+  // ===== 2026-12-02 補齊官網上所有等家的貓（34 隻）：照片在 tools/做貓圖.py 做，real＝官網／認養海報原文（醫療、領養條件不寫），
+  //       性格照海報原文分（每行後面寫依據）；noBelly＝不會翻肚，不排進第 3 關摸肚子 =====
+  { id: 'cream', name: '奶油', personality: 'glutton', size: [294, 361], spots: { chin: [60, 64], head: [58, 15], belly: [60, 85] }, real: '亮顏小王子：個性溫潤親人，善討摸不喜抱，被摸會瞇眼、尾巴豎直。', noBelly: true },   // 官網：溫潤親人、善討摸。cats.md：不會翻肚 → noBelly
+  { id: 'panmao', name: '胖毛', personality: 'derp', size: [289, 345], spots: { chin: [29, 34], head: [30, 8], belly: [52, 55] }, real: '貓界馬東石：自成喜感，走路有風，力大無窮；會像人一樣坐著、會翻肚。' },   // 官網：自成喜感、像人一樣坐
+  { id: 'pianpian', name: '片片', personality: 'glutton', size: [289, 341], spots: { chin: [85, 38], head: [80, 12], belly: [72, 62] }, real: '熱情小里長：貼心主動、親人、不挑食。' },   // 海報：熱情、親人、不挑食
+  { id: 'xiaoling', name: '小玲', personality: 'glutton', size: [400, 151], spots: { chin: [90, 75], head: [82, 10], belly: [45, 80] }, real: '歐風古典俏美貓：甜膩美聲，甜蜜翻滾撩人計。' },   // 海報：甜膩美聲、甜蜜翻滾
+  { id: 'knight', name: '小騎士', personality: 'glutton', size: [400, 237], spots: { chin: [20, 52], head: [18, 14], belly: [60, 78] }, real: '正義勇敢小虎斑：會照顧同胎，可親近、喜歡被摸額頭。' },   // 海報：可親近喜摸額頭
+  { id: 'liuhai', name: '瀏海', personality: 'glutton', size: [336, 383], spots: { chin: [62, 37], head: [62, 7], belly: [60, 55] }, real: '健體美顏型男：貴族氣質，易親近，最佳陪伴。' },   // 海報：易親近最佳陪伴
+  { id: 'atai', name: '阿泰', personality: 'derp', size: [400, 225], spots: { chin: [82, 42], head: [80, 10], belly: [48, 78] }, real: '頑皮肥嫩哥：看似笨拙，其實古靈精怪。' },   // 海報：頑皮、看似笨拙
+  { id: 'dama', name: '大媽', personality: 'tsundere', size: [399, 213], spots: { chin: [14, 55], head: [14, 12], belly: [60, 78] }, real: '嫻靜婉約淑女：優雅內向，性情穩定。' },   // 海報：優雅內向
+  { id: 'dangdang', name: '噹噹', personality: 'tsundere', size: [377, 242], spots: { chin: [80, 55], head: [80, 12], belly: [45, 72] }, real: '快閃女飛俠：敏感、機靈，胃口好。' },   // 海報：快閃、敏感
+  { id: 'xiaokuan', name: '小寬', personality: 'derp', size: [215, 400], spots: { chin: [19, 40], head: [19, 12], belly: [45, 65] }, real: '街頭遊俠：親人淘氣。' },   // 海報：親人淘氣（手術經歷不寫）
+  { id: 'beier', name: '貝兒', personality: 'glutton', size: [384, 198], spots: { chin: [86, 55], head: [86, 10], belly: [50, 62] }, real: '微甜系美貓：娃娃般的身形，迷人討喜。' },   // 海報：微甜系、迷人討喜（醫療資訊不寫）
+  { id: 'queen', name: '小皇后', personality: 'derp', size: [327, 360], spots: { chin: [17, 40], head: [17, 12], belly: [48, 64] }, real: '小清新母橘貓：一開始很內向，志工說現在已經不怕人了。' },   // cats.md 11/16：性情變了、現在不怕人（比卡片的「極內向」新）
+  { id: 'shasha', name: '莎莎', personality: 'demon', size: [375, 270], spots: { chin: [28, 64], head: [28, 17], belly: [60, 82] }, real: '健身美少女：好惡分明，恣意搞笑。' },   // 海報：好惡分明 → 心情難捉摸
+  { id: 'chocolate', name: '巧克力', personality: 'tsundere', size: [375, 361], spots: { chin: [28, 44], head: [28, 10], belly: [55, 62] }, real: '正韓系歐巴代表：精實高挑，溫文儒雅不做怪。' },   // 海報：溫文儒雅、不做怪 → 穩重慢熟
+  { id: 'zhuzhu', name: '竹竹', personality: 'glutton', size: [400, 235], spots: { chin: [79, 50], head: [79, 12], belly: [45, 75] }, real: '元氣福相貓：討喜圓臉，享受久摸，快樂翻滾。' },   // 海報：享受久摸、快樂翻滾
+  { id: 'rourou', name: '肉肉', personality: 'glutton', size: [299, 271], spots: { chin: [66, 60], head: [65, 15], belly: [40, 80] }, real: '溫順大媽寶：暖心愛撒嬌，最愛叔叔姨姨。' },   // 海報：暖心愛撒嬌
+  { id: 'damiao', name: '大喵', personality: 'derp', size: [400, 236], spots: { chin: [20, 60], head: [20, 12], belly: [55, 76] }, real: '貓界李榮浩：眼神無辜，個性木訥耿直。' },   // 海報：眼神無辜、木訥耿直
+  { id: 'pipi', name: '皮皮', personality: 'tsundere', size: [400, 222], spots: { chin: [38, 40], head: [38, 8], belly: [62, 75] }, real: '微潤系美貓：享受美好距離，喜歡湯罐，角落生活。' },   // 海報：享受美好距離、角落生物
+  { id: 'baitou', name: '白頭', personality: 'tsundere', size: [400, 234], spots: { chin: [74, 54], head: [75, 12], belly: [40, 76] }, real: '深藏不露攀爬高手：斯文外貌，聰明，身手矯捷。' },   // 海報：深藏不露、斯文
+  { id: 'xiaozhi', name: '小智', personality: 'derp', size: [212, 400], spots: { chin: [31, 44], head: [30, 12], belly: [36, 66] }, real: '敦厚呆萌小哥：溫和但怕生，不挑嘴好照顧。' },   // 海報：敦厚呆萌
+  { id: 'quanquan', name: '圈圈', personality: 'tsundere', size: [373, 186], spots: { chin: [15, 82], head: [25, 44], belly: [62, 80] }, real: '輕柔小媽咪：靦腆文靜，腳步輕快，性格溫潤。' },   // 海報：靦腆文靜
+  { id: 'mimi', name: '大咪', personality: 'glutton', size: [341, 269], spots: { chin: [78, 40], head: [80, 14], belly: [40, 75] }, real: '清秀美貓：友善乖巧、親人，喜歡安靜自居。' },   // 海報：友善乖巧、親人
+  { id: 'xiaomeinu', name: '小美女', personality: 'tsundere', size: [372, 244], spots: { chin: [87, 46], head: [85, 10], belly: [45, 80] }, real: '冷豔誘人美貓：有耐心不躁動，眼神直勾心底。' },   // 海報：冷豔、有耐心
+  { id: 'audi', name: '奧迪', personality: 'demon', size: [283, 363], spots: { chin: [45, 66], head: [45, 10], belly: [50, 88] }, real: '鼻涕大叔：慵懶肥帥，強勁拳擊手。' },   // 官網：強勁拳擊手 → 出拳快
+  { id: 'xiaoya', name: '小牙', personality: 'tsundere', size: [250, 400], spots: { chin: [58, 35], head: [65, 8], belly: [55, 65] }, real: '害羞小媽咪：慢熱、細膩，喜歡被摸頭。' },   // 海報：慢熱、細膩
+  { id: 'meimei', name: '美美', personality: 'glutton', size: [400, 268], spots: { chin: [23, 52], head: [23, 10], belly: [55, 70] }, real: '優雅仕女：胃口極佳，窈窕身形，不老妹妹頭。' },   // 海報：胃口極佳
+  { id: 'debbie', name: '黛比', personality: 'tsundere', size: [230, 400], spots: { chin: [60, 40], head: [60, 10], belly: [50, 66] }, real: '搖滾獨立女貓：有邊界感，觀察力強。' },   // 海報：獨立、有邊界感
+  { id: 'heitou', name: '黑頭', personality: 'glutton', size: [262, 290], spots: { chin: [12, 46], head: [22, 12], belly: [45, 56] }, real: '熱力大頑童：愛說話、裝忙，聞香衝第一。' },   // 官網：聞香衝第一
+  { id: 'bruno', name: '布魯諾', personality: 'derp', size: [306, 214], spots: { chin: [85, 50], head: [85, 10], belly: [40, 75] }, real: '貼心小隨扈：純白萌貓，奶裡奶氣，喜歡跟在腳邊蹭頭討摸。' },   // 海報：奶裡奶氣
+  { id: 'naitang', name: '奶糖', personality: 'demon', size: [206, 296], spots: { chin: [75, 43], head: [75, 15], belly: [45, 70] }, real: '異瞳極美貓：少見異色雙瞳，靈活快閃、不易捉摸。' },   // 海報：不易捉摸
+  { id: 'guotang', name: '果糖', personality: 'tsundere', size: [380, 203], spots: { chin: [88, 48], head: [83, 8], belly: [45, 75] }, real: '溫柔內斂美貓：斜分頭、富含仙氣，喜歡乾飼料。' },   // 海報：溫柔內斂
+  { id: 'bingtang', name: '冰糖', personality: 'derp', size: [400, 252], spots: { chin: [82, 68], head: [90, 40], belly: [60, 65] }, real: '特級甜蜜尤物：妙鼻貼黑鼻心，喜歡翻滾、偷咬、撒嬌。' },   // 海報：喜翻滾偷咬撒嬌
+  { id: 'heizhenzhu', name: '黑珍珠', personality: 'glutton', size: [400, 254], spots: { chin: [65, 70], head: [88, 66], belly: [35, 45] }, real: '珠光少女：光澤毛色、身手敏捷，給罐頭就給摸。' },   // 海報：給罐頭就給摸
+  { id: 'heizuanshi', name: '黑鑽石', personality: 'derp', size: [286, 400], spots: { chin: [44, 44], head: [43, 10], belly: [35, 66] }, real: '逗趣嘟嘟小嘴貓：可愛嘟嘟嘴，睡前會討摸，清盤徹底，喝水量多。' },   // 海報：逗趣嘟嘟嘴
+].map(c => ({ img: `img/cats/${c.id}.webp`, url: `${SITE}/cat/${c.id}.html`, gone: false, ...c, status: c.status || 'waiting', manual: c.status || '' }));
+// ===== 每隻貓的狀態（status）=====
+//   waiting＝等家中、adopted＝已找到家：開場自動跟官網同步，不用手改（官網上找不到的＝下架，不再抽到）
+//   angel＝去雲端當小天使：貓窩告知後，在那隻貓那一行手動加 status: 'angel'（有紀念貼文的話再加 memorial: '貼文網址'）。
+//          手動標了 angel 就一直留在遊戲裡，官網下架也不會消失；結算、名冊的文字自動換成懷念的說法（不用「過世」這類字眼）
+const angelNote = c => `【${c.name}】已經去彩虹橋當快樂的小天使了，但牠永遠是日日暖暖貓之窩的一份子。謝謝你在遊戲裡又陪牠玩了一次！`;
+const WAITING_URL = `${SITE}/cats.html`;   // 小天使卡片底下「看看現在還在等家的夥伴」
 const CAT = Object.fromEntries(CATS_DATA.map(c => [c.id, c]));
 const P = c => PERSONALITIES[c.personality];
 
@@ -627,14 +708,38 @@ function getStats() {
 const getTitles = () => { const t = store.get('titles', {}); return t && typeof t === 'object' && !Array.isArray(t) ? Object.fromEntries(Object.entries(t).filter(([k]) => TITLE[k])) : {}; };
 const totalBites = st => Object.values(st.cats).reduce((s, c) => s + c.bite, 0);
 
-// ===== 全網被嚕次數（預留）：之後要串 Firebase 或 Google Apps Script 的全網計數器就寫在這裡 =====
-// 例：
-//   await fetch('https://script.google.com/macros/s/你的部署ID/exec', {
-//     method: 'POST', body: JSON.stringify({ catId, isSuccess, t: Date.now() }) });
-// 或 Firebase：await updateDoc(doc(db, 'cats', catId), { pets: increment(1), ok: increment(isSuccess ? 1 : 0) });
-// 注意：只送貓的代號和成功與否，不要送任何玩家資料。
+// ===== 全網總被嚕次數：開場讀一次，每放手一次（過關、太早、被咬都算）在背景 +1 =====
+// 只送「+1」，不送任何玩家資料。讀不到就整個不顯示；+1 失敗就算了，不重試、不擋遊戲。
+// 畫面上的數字＝伺服器回來最大的那個數＋還在路上的 +1（先跳、等伺服器回來再對齊，失敗就退回）。
+// 網址加 ?nocount 只讀不加（測試用，免得把全網數字灌水）。
+let counterUrl = /^https:\/\/script\.google\.com\//.test(GAS_COUNTER_URL) ? GAS_COUNTER_URL : '';
+const COUNT_ADD = !new URLSearchParams(location.search).has('nocount');
+const GC = { server: null, pending: 0 };
+const fmtN = n => n.toLocaleString('en-US');
+function counterFetch(add) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  const url = counterUrl + (add ? (counterUrl.includes('?') ? '&' : '?') + 'action=add' : '');
+  return fetch(url, { cache: 'no-store', signal: ctl.signal })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+    .then(d => { const n = Number(d && d.count); if (!Number.isFinite(n) || n < 0) throw new Error('bad'); return Math.floor(n); })
+    .finally(() => clearTimeout(timer));
+}
+function drawGlobal(bump) {
+  const on = GC.server != null, n = on ? GC.server + GC.pending : 0;
+  $('gBadge').hidden = !on; $('rGlobal').hidden = !on;
+  if (!on) return;
+  $('gCount').textContent = fmtN(n); $('rGlobalN').textContent = fmtN(n);
+  if (bump) for (const id of ['gCount', 'rGlobalN']) { const el = $(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+}
+function loadGlobal() {
+  if (!counterUrl) return;
+  counterFetch(false).then(n => { GC.server = Math.max(GC.server ?? 0, n); drawGlobal(); }).catch(() => {});
+}
 async function syncGlobalPetCount(catId, isSuccess) {
-  return Promise.resolve();   // 還沒串，先什麼都不做
+  if (!counterUrl || !COUNT_ADD) return;
+  GC.pending++; drawGlobal(true);
+  try { const n = await counterFetch(true); GC.server = Math.max(GC.server ?? 0, n); } catch {}
+  GC.pending--; drawGlobal();
 }
 
 // ================= 音效：Web Audio 合成 =================
@@ -713,7 +818,12 @@ function satisfaction(v, Z) {
 // 這一關、這隻貓實際的綠區和速度（性格係數：綠區以正中間為準放寬或縮窄）
 // 每隻貓的綠區往前移幾個百分點（沒寫＝標準位置）。三關都移一樣多；綠區最前面不會小於 ZONE_MIN
 // 對照真實個性：親人好滿足、頑皮的比較前面（一下就爽了），慢熟的維持標準位置
-const ZONE_SHIFT = { doudou: -35, chienchien: -25, jill: -15, jinbao: -20, heimuer: -30, bruce: -10, qiumei: -15 };
+const ZONE_SHIFT = {
+  doudou: -35, chienchien: -25, jill: -15, jinbao: -20, heimuer: -30, bruce: -10, qiumei: -15,
+  // 2026-12-02 新加的貓：熱情主動、愛討摸、給吃的就給摸、頑皮的比較前面
+  pianpian: -30, heitou: -30, atai: -25, zhuzhu: -25, heizhenzhu: -25, rourou: -20, panmao: -20, bingtang: -20, xiaokuan: -20,
+  xiaoling: -15, bruno: -15, beier: -15, cream: -15, knight: -10, meimei: -10, mimi: -10, heizuanshi: -10, queen: -10,
+};
 const ZONE_MIN = 30;
 const TRICK_AT = 0.7;   // 機關（飛機耳、貓掌）在爽度到綠區起點的 70% 時出現
 function zoneOf(L, cat) {
@@ -763,9 +873,11 @@ const loaded = new Set();
 function preload(id) { if (!id || loaded.has(id)) return; loaded.add(id); const im = new Image(); im.src = CAT[id].img; }
 
 // 盲盒抽貓：每輪抽 3 隻不重複的貓依序當關主
+// noBelly 的貓（例：奶油不會翻肚）不會被排到第 3 關摸肚子
 function drawCats() {
   const pool = avail().map(c => c.id);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  if (CAT[pool[2]]?.noBelly) { const k = pool.findIndex((id, i) => i > 2 && !CAT[id].noBelly); if (k > 0) [pool[2], pool[k]] = [pool[k], pool[2]]; }
   return pool.slice(0, 3);
 }
 
@@ -786,7 +898,7 @@ function setCat() {
   box.style.setProperty('--ar', cat.size[0] / cat.size[1]);
   $('catImg').src = cat.img; loaded.add(cat.id);
   preload(S.cats[S.lv + 1]);                         // 先載下一關的貓
-  $('tag').textContent = `主子：${cat.name}`;
+  $('tag').textContent = `主子：${cat.name}${cat.status === 'angel' ? ' 🌈' : ''}`;
   const [x, y] = cat.spots[LEVELS[S.lv].spot];
   for (const el of [$('target'), $('hand')]) { el.style.left = x + '%'; el.style.top = y + '%'; }
   $('hand').classList.toggle('flip', x > 62);        // 部位靠右：手從左下伸過來
@@ -818,7 +930,7 @@ function readyLevel() {
 // 🎲 換隻貓：把這一關的主子換成別隻（這一輪還沒出場的）
 $('diceBtn').onclick = () => {
   if (S.phase !== 'ready') return;
-  const others = avail().map(c => c.id).filter(id => !S.cats.includes(id));
+  const others = avail().map(c => c.id).filter(id => !S.cats.includes(id) && !(S.lv === 2 && CAT[id].noBelly));
   if (!others.length) return;
   S.cats[S.lv] = pick(others);
   SFX.dice(); readyLevel();
@@ -1060,7 +1172,8 @@ function finish() {
   if (win) {
     const [a, b, boss] = S.res.map(r => CAT[r.cat]), trio = [[a, 'l'], [boss, 'boss'], [b, 'r']], sz = groupSizes(trio.map(([c]) => c));
     $('mediaGroup').innerHTML = trio.map(([c, cls], i) =>
-      `<a class="${cls}" href="${c.url}" target="_blank" rel="noopener" aria-label="認識${esc(c.name)}" style="width:${sz[i].w}%;height:${sz[i].h}%"><img src="${c.img}" alt="${esc(c.name)}"><span class="nm">${esc(c.name)}<span class="ar"> ↗</span></span></a>`).join('');
+      `<a class="${cls}" data-cat="${c.id}" aria-label="認識${esc(c.name)}" style="width:${sz[i].w}%;height:${sz[i].h}%"><img src="${c.img}" alt="${esc(c.name)}"><span class="nm">${c.status === 'angel' ? '🌈 ' : ''}${esc(c.name)}<span class="ar"> ↗</span></span></a>`).join('');
+    $('mediaGroup').querySelectorAll('a[data-cat]').forEach(a => linkCat(a, CAT[a.dataset.cat]));
   } else { $('mediaGroup').innerHTML = ''; $('mediaImg').src = cat.img; }
   const d = new Date(); $('rDate').textContent = `${d.getMonth() + 1}/${d.getDate()}`;
   // 分享到 Threads：評級、稱號、貓名、收集了幾個稱號、遊戲網址（用真正的 <a>，手機和 App 內建瀏覽器才不會擋）
@@ -1069,8 +1182,12 @@ function finish() {
   const text = `我在《擼貓拆彈》${D.label}模式拿到 ${score} 分「${grade}」評級，最後摸的是${cat.name}的${L.part}，獲得稱號「${T.name}」！已收集 ${n} 個稱號，你也來試試能活幾秒👇 ${url}`;
   S.shareText = text; S.shareGrade = grade;
   $('thBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
-  $('meetBtn').href = cat.url;
-  $('meetBtn').innerHTML = cat.home ? `🎉 ${esc(cat.name)}已找到家` : S.outcome === 'bite' ? `🏠 帶走這隻兇手<span class="nw">【${esc(cat.name)}】</span>` : `🏠 認識${esc(cat.name)}本尊`;   // 已經找到家的貓不能「帶走」
+  // 底部按鈕照這隻貓的狀態換說法：等家＝認識本尊／被咬就「帶走這隻兇手」；找到家＝恭喜；小天使＝懷念（被咬是笑中帶淚版）
+  const mb = $('meetBtn'), nm = `<span class="nw">【${esc(cat.name)}】</span>`;
+  linkCat(mb, cat);
+  if (cat.status === 'angel') mb.innerHTML = S.outcome === 'bite' ? `☁️ ${nm}在雲端還是這麼有個性` : `🌈 懷念${nm}小天使`;
+  else if (cat.status === 'adopted') mb.innerHTML = `🎉 ${nm}已經找到幸福的家囉！`;
+  else mb.innerHTML = S.outcome === 'bite' ? `🏠 帶走這隻兇手${nm}` : `🏠 認識${esc(cat.name)}本尊`;
   startTally(score);     // 先演計分，演完才出結算卡
 }
 
@@ -1257,6 +1374,29 @@ $('thBtn').addEventListener('click', () => { if (S.shareText) copyText(S.shareTe
 $('shotClose').onclick = () => { $('shotModal').hidden = true; };
 $('shotModal').onclick = e => { if (e.target === $('shotModal')) $('shotModal').hidden = true; };
 
+// ================= 小天使 =================
+// 連到這隻貓：等家、找到家＝官網介紹頁；小天使＝有紀念貼文就連過去，沒有就跳出懷念小卡
+function linkCat(a, cat) {
+  delete a.dataset.angel;
+  if (cat.status === 'angel' && !cat.memorial) { a.href = '#'; a.removeAttribute('target'); a.dataset.angel = cat.id; return; }
+  a.href = cat.status === 'angel' ? cat.memorial : cat.url; a.target = '_blank'; a.rel = 'noopener';
+}
+function openAngel(id) {
+  const c = CAT[id]; if (!c) return;
+  $('angelTitle').textContent = `✨ 謝謝你來雲端摸摸【${c.name}】`;
+  $('angelImg').src = c.img; $('angelImg').alt = c.name;
+  $('angelTxt').textContent = angelNote(c);
+  $('angelMore').href = WAITING_URL;
+  $('angelModal').hidden = false;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-angel]');
+  if (!a || !a.dataset.angel) return;
+  e.preventDefault(); openAngel(a.dataset.angel);
+});
+$('angelClose').onclick = () => { $('angelModal').hidden = true; };
+$('angelModal').onclick = e => { if (e.target === $('angelModal')) $('angelModal').hidden = true; };
+
 // ================= 擼貓手帳：稱號成就／貓窩主子名冊 =================
 let dexTab = 'A';
 function openDex(tab = dexTab) {
@@ -1275,10 +1415,14 @@ function openDex(tab = dexTab) {
       if (!st.met.includes(c.id)) return `<div class="mate unmet"><div class="ph"><img src="${c.img}" alt="" loading="lazy"></div><b>？？？</b><span>還沒遇見</span></div>`;
       const s = st.cats[c.id] || { n: 0, ok: 0, bite: 0 };
       const lvl = s.bite >= 3 && s.bite > s.ok ? '被嫌棄中' : s.ok >= 6 ? '專屬按摩師' : s.ok >= 3 ? '混熟了' : s.ok >= 1 ? '認識了' : '初次見面';
-      return `<div class="mate"><div class="ph"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}</b>`
+      const tag = c.status === 'angel' ? '<span class="st angel">🌈 彩虹橋小天使</span>' : c.status === 'adopted' ? '<span class="st home">🏡 已找到家</span>' : '';
+      return `<div class="mate${c.status === 'angel' ? ' is-angel' : ''}"><div class="ph"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}${tag}</b>`
         + `<span class="pers">遊戲性格：${P(c).emoji} ${esc(P(c).label)}</span><span class="real">真實的牠：${esc(c.real)}</span>`
         + `<span>被嚕 ${s.n} 次（成功 ${s.ok}／被咬 ${s.bite}）</span><span class="lvl">${lvl}</span>`
-        + (c.home ? `<a href="${c.url}" target="_blank" rel="noopener" class="home">🎉 已找到家・看牠的故事</a>` : `<a href="${c.url}" target="_blank" rel="noopener">🏠 查看認養資訊</a>`) + '</div>';
+        + (c.status === 'angel' ? `<span class="angel-note">${esc(angelNote(c))}</span>`
+            + (c.memorial ? `<a href="${esc(c.memorial)}" target="_blank" rel="noopener" class="angel">🌈 看牠的紀念貼文</a>` : `<a href="${WAITING_URL}" target="_blank" rel="noopener" class="angel">看看現在還在等家的夥伴 →</a>`)
+          : c.status === 'adopted' ? `<a href="${c.url}" target="_blank" rel="noopener" class="home">🎉 已找到家・看牠的故事</a>`
+          : `<a href="${c.url}" target="_blank" rel="noopener">🏠 查看認養資訊</a>`) + '</div>';
     }).join('')}</div>`;
   }
   $('dexModal').hidden = false;
@@ -1288,7 +1432,7 @@ $('tabB').onclick = () => openDex('B');
 $('dexClose').onclick = () => { $('dexModal').hidden = true; };
 $('dexModal').onclick = e => { if (e.target === $('dexModal')) $('dexModal').hidden = true; };
 for (const id of ['dexBtn0', 'dexBtn', 'dexBtn2']) $(id).onclick = () => { if (S.phase === 'hold') return; openDex(); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { $('dexModal').hidden = true; $('shotModal').hidden = true; } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('dexModal').hidden = true; $('shotModal').hidden = true; $('angelModal').hidden = true; } });
 
 // ================= 跟貓窩官網同步送養狀態（不擋開場：讀到了才套用，影響下一次抽貓） =================
 // 官網 data/cats.js：cats＝等家、adopted＝找到家；官網上找不到的（下架）就不再抽到
@@ -1296,16 +1440,25 @@ function loadSite() {
   if (new URLSearchParams(location.search).has('nosite')) return;
   const s = document.createElement('script');
   s.src = `${SITE}/data/cats.js?t=${Math.floor(Date.now() / 600000)}`; s.async = true;
-  s.onload = () => {
-    const d = window.CAT_DATA;
-    if (!d || !Array.isArray(d.cats)) return;
-    const wait = new Set(d.cats.filter(c => c && c.status !== 'home').map(c => c.id));
-    const home = new Set([...d.cats.filter(c => c && c.status === 'home'), ...(Array.isArray(d.adopted) ? d.adopted : [])].map(c => c && c.id));
-    const missing = CATS_DATA.filter(c => !wait.has(c.id) && !home.has(c.id));
-    if (missing.length > CATS_DATA.length / 2) return;   // 官網資料怪怪的就不套用
-    for (const c of CATS_DATA) { c.home = home.has(c.id) && !wait.has(c.id); c.gone = !wait.has(c.id) && !home.has(c.id); }
-  };
+  s.onload = () => applySite(window.CAT_DATA);
   document.head.appendChild(s);
+}
+// 官網資料 → 每隻貓的狀態。手動標 angel 的永遠留著；官網之後如果也加了 status: 'angel'，一樣當小天使
+function applySite(d) {
+  if (!d || !Array.isArray(d.cats)) return false;
+  const angel = new Set(d.cats.filter(c => c && c.status === 'angel').map(c => c.id));
+  const wait = new Set(d.cats.filter(c => c && c.status !== 'home' && c.status !== 'angel').map(c => c.id));
+  const home = new Set([...d.cats.filter(c => c && c.status === 'home'), ...(Array.isArray(d.adopted) ? d.adopted : [])].map(c => c && c.id));
+  const missing = CATS_DATA.filter(c => c.manual !== 'angel' && !wait.has(c.id) && !home.has(c.id) && !angel.has(c.id));
+  if (missing.length > CATS_DATA.length / 2) return false;   // 官網資料怪怪的就不套用
+  for (const c of CATS_DATA) {
+    c.gone = false;
+    if (c.manual === 'angel' || angel.has(c.id)) c.status = 'angel';
+    else if (wait.has(c.id)) c.status = 'waiting';
+    else if (home.has(c.id)) c.status = 'adopted';
+    else c.gone = true;                                           // 官網下架了：不再抽到、名冊也不列
+  }
+  return true;
 }
 
 // ================= 按鈕 =================
@@ -1315,10 +1468,11 @@ $('homeBtn').onclick = () => { S.phase = 'title'; drawTitle(); show('titleScreen
 $('dexBtn2').onclick = () => openDex();
 
 drawTitle(); drawMute(); show('titleScreen');
+loadGlobal();
 for (const src of ['img/fx/claw.webp', 'img/fx/hand.webp']) { const im = new Image(); im.src = src; }   // 爪痕、手先載好，第一次用到才不會慢半拍
 loadSite();
 // 給測試用
-window.__lumao = { S, step, DIFFS, ZONE_SHIFT, levelsOf, get LEVELS() { return LEVELS; }, CATS_DATA, PERSONALITIES, TITLES, FREEZE, satisfaction, classify, zoneOf, getStats, getTitles, openDex, GRADES, TL, gradeIdx, scoreOf, startTally, fillPct };
+window.__lumao = { applySite, openAngel, readyLevel, GC, setCounterUrl: u => { counterUrl = u; GC.server = null; GC.pending = 0; loadGlobal(); }, S, step, DIFFS, ZONE_SHIFT, levelsOf, get LEVELS() { return LEVELS; }, CATS_DATA, PERSONALITIES, TITLES, FREEZE, satisfaction, classify, zoneOf, getStats, getTitles, openDex, GRADES, TL, gradeIdx, scoreOf, startTally, fillPct };
 })();
 </script>
 </body>
