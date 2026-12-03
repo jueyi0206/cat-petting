@@ -69,6 +69,7 @@ button{cursor:pointer}
 @keyframes boxhop{0%,70%,100%{translate:0 0}80%{translate:0 -8px;rotate:-6deg}90%{translate:0 0;rotate:4deg}}
 .rules{margin:0;padding:10px 14px 10px 30px;border-radius:16px;background:#fff9f2;border:1.5px dashed var(--line);text-align:left;color:var(--soft);font-size:14px;line-height:1.7}
 .rules b{color:var(--ink)}
+.real-cats{margin:-8px 0 0;font-size:13px;font-weight:800;color:var(--o-dk);text-decoration:underline;text-underline-offset:3px}
 /* 矮的手機（iPhone SE 375×667 之類）：開始畫面縮一點，免責聲明和底下的連結不用捲就看得到 */
 @media (max-height:760px){
   .title{gap:8px}
@@ -253,6 +254,15 @@ button{cursor:pointer}
 .links{display:flex;justify-content:center;gap:16px}
 .links button{border:0;background:none;color:var(--o-dk);font-weight:800;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 
+/* 結算卡下面：這一局遇到、還在等家的主子（點了開官網認養介紹） */
+.met-row{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;border-radius:16px;background:#fff;border:2px dashed #f0c9a4}
+.met-row[hidden]{display:none}
+.met-row b{font-size:14px;font-weight:900;color:var(--o-dk)}
+.met-cats{display:flex;justify-content:center;gap:10px}
+.met-cats a{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:900}
+.met-cats .ph{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fbefe0;border:2px solid var(--line);overflow:hidden}
+.met-cats .ph img{width:88%;height:88%;object-fit:contain}
+.met-cats small{color:var(--o);font-size:11px;font-weight:800}
 /* ===== 戰報圖：截圖區塊（.capturing 只加在截圖用的複本上，畫面上看不到） ===== */
 #share-capture-area{flex:none}
 #share-capture-area.capturing{padding:14px;background:#f2dcc3}
@@ -394,6 +404,7 @@ button{cursor:pointer}
       <h1>擼貓拆彈</h1>
       <div class="boxes" id="boxes" aria-hidden="true"></div>
       <p class="stat" style="margin:-4px 0 0">三關三位主子，開始才揭曉是誰</p>
+      <a class="real-cats" href="https://catwarmhouse.org/cats.html" target="_blank" rel="noopener">主子都是高雄日日暖暖中途貓窩的真貓 → 認識 <b id="waitN">47</b> 隻等家的貓</a>
       <p class="gbadge" id="gBadge" hidden>🐾 全網貓咪已被嚕 <b id="gCount"></b> 次</p>
       <ol class="rules">
         <li><b>按住</b>貓身上的<b style="color:var(--o)">虛線圈圈</b>或橘色按鈕開始擼</li>
@@ -475,6 +486,7 @@ button{cursor:pointer}
         <div class="wm"><b>🐾 主子摸摸耐受度：擼貓拆彈｜日日暖暖中途貓窩</b><small id="wmUrl"></small></div>
       </div>
       </div>
+      <div class="met-row" id="metRow" hidden><b>🏠 今天陪你玩的主子都在等家</b><div class="met-cats" id="metCats"></div></div>
       <button class="btn" type="button" id="againBtn">再擼一次</button>
       <div class="row">
         <button class="btn threads" type="button" id="shotBtn">📸 產生炫耀戰報圖</button>
@@ -897,6 +909,7 @@ function drawTitle() {
   const w = Object.keys(DIFFS).filter(d => wb[d]).map(d => `${DIFFS[d].label} ${wb[d]}`).join('、');
   $('titleStat').textContent = st.total ? `全貓窩已經被你嚕了 ${st.total} 次${w ? `・全破：${w}` : ''}` : '';
   drawDiff();
+  $('waitN').textContent = avail().filter(c => c.status === 'waiting').length;   // 跟官網同步後的等家隻數
 }
 // 每種難易度全破幾次（lumao-winsBy）。舊版只記總數 lumao-wins：舊版的肚子關有貓掌遮，等於現在的困難
 function getWinsBy() {
@@ -1237,6 +1250,10 @@ function finish() {
 #擼貓拆彈 日日暖暖中途貓窩・領養代替購買 @maowo_ayi`;   // Threads 一則只算一個標籤：用遊戲專屬的 #擼貓拆彈，所有玩家的戰報都集中在同一個標籤底下；貓窩名字放正文一樣搜得到
   S.shareText = text; S.shareGrade = grade;
   $('thBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
+  // 今天陪你玩的主子（還在等家的才列，找到家、小天使不列）
+  const metWait = [...new Set(S.res.map(r => r.cat))].map(id => CAT[id]).filter(c => c.status === 'waiting');
+  $('metRow').hidden = !metWait.length;
+  $('metCats').innerHTML = metWait.map(c => `<a href="${c.url}" target="_blank" rel="noopener"><span class="ph"><img src="${c.img}" alt=""></span>${esc(c.name)}<small>認養介紹 ↗</small></a>`).join('');
   // 底部按鈕照這隻貓的狀態換說法：等家＝認識本尊／被咬就「帶走這隻兇手」；找到家＝恭喜；小天使＝懷念（被咬是笑中帶淚版）
   const mb = $('meetBtn'), nm = `<span class="nw">【${esc(cat.name)}】</span>`;
   linkCat(mb, cat);
@@ -1500,7 +1517,7 @@ function loadSite() {
   if (new URLSearchParams(location.search).has('nosite')) return;
   const s = document.createElement('script');
   s.src = `${SITE}/data/cats.js?t=${Math.floor(Date.now() / 600000)}`; s.async = true;
-  s.onload = () => applySite(window.CAT_DATA);
+  s.onload = () => { if (applySite(window.CAT_DATA)) drawTitle(); };   // 同步完更新開始畫面的等家隻數
   document.head.appendChild(s);
 }
 // 官網資料 → 每隻貓的狀態。手動標 angel 的永遠留著；官網之後如果也加了 status: 'angel'，一樣當小天使
