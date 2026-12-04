@@ -260,8 +260,8 @@ button{cursor:pointer}
 .met-row b{font-size:14px;font-weight:900;color:var(--o-dk)}
 .met-cats{display:flex;justify-content:center;gap:10px}
 .met-cats a{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:900}
-.met-cats .ph{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fbefe0;border:2px solid var(--line);overflow:hidden}
-.met-cats .ph img{width:88%;height:88%;object-fit:contain}
+.met-cats .ph{position:relative;width:64px;height:64px;border-radius:50%;background:#fbefe0;border:2px solid var(--line);overflow:hidden}
+.met-cats .ph img{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain}
 .met-cats small{color:var(--o);font-size:11px;font-weight:800}
 /* ===== 戰報圖：截圖區塊（.capturing 只加在截圖用的複本上，畫面上看不到） ===== */
 #share-capture-area{flex:none}
@@ -319,8 +319,8 @@ button{cursor:pointer}
 .roster-head{margin:0 0 8px;color:var(--soft);font-size:13px;font-weight:800}
 .roster{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .mate{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:14px;border:1.5px solid var(--line);background:#fffaf3;font-size:12px;line-height:1.4}
-.mate .ph{display:grid;place-items:center;height:92px;border-radius:10px;background:#f6ebde;overflow:hidden}
-.mate .ph img{width:92%;height:92%;object-fit:contain}
+.mate .ph{position:relative;height:92px;border-radius:10px;background:#f6ebde;overflow:hidden}
+.mate .ph img{position:absolute;left:4%;top:4%;width:92%;height:92%;object-fit:contain}   /* 絕對定位：iPhone 上百分比高度才算得準，直的照片（黑鑽石、奶糖）不會被切 */
 .mate.unmet .ph img{filter:brightness(0);opacity:.35}
 .mate b{font-size:15px}
 .mate .pers{color:var(--o-dk);font-weight:900}
@@ -636,64 +636,66 @@ const PERSONALITIES = {
 };
 
 // ================= 全貓窩資料庫 =================
-// 主子都是日日暖暖中途貓窩的真實貓咪；照片是官網的去背沙龍照（img/cats/）。
+const IMG_V = '1204';   // 貓圖改了就換這個號碼，手機才不會一直用快取的舊圖
+// 主子都是日日暖暖中途貓窩的真實貓咪；照片是官網沙龍照裁成的橢圓形（img/cats/，2026-12-04 起：白貓去背總會缺角，改成連布幕一起留、邊緣淡出）。
+// 剪影（開始畫面的神秘主子、名冊還沒遇見的）要貓的輪廓，另外用去背圖（img/cats/sil/）。
 // personality＝遊戲性格（照牠真實個性最接近的那一型分配，出處寫在後面註解）；real＝牠真實的個性（認養海報／官網原文）
 // spots＝下巴、頭頂、肚子在照片上的位置（照片寬、高的 %）；size＝照片寬高（px，排版用，不用等圖載完）
 // home＝已經找到家（官網在「找到家的貓」）；官網那邊之後有變動會自動同步（見 loadSite）
 const SITE = 'https://catwarmhouse.org';
 const CATS_DATA = [
-  { id: 'doudou',     name: '兜兜',   personality: 'glutton',  size: [365, 363], spots: { chin: [85, 38], head: [84, 9],  belly: [75, 62] }, real: '樂活小跟班：親人愛撒嬌，被摸肚子會抱著手快樂踢踢。' },            // cats.md：親人愛撒嬌、舔空罐頭裡的肉屑
-  { id: 'chienchien', name: '錢錢',   personality: 'glutton',  size: [343, 375], spots: { chin: [60, 30], head: [60, 8],  belly: [36, 60] }, real: '天真憨厚暖男：對人超黏，會翻肚討摸。' },                        // 海報
-  { id: 'jill',       name: '吉兒',   personality: 'glutton',  size: [371, 371], spots: { chin: [26, 50], head: [25, 13], belly: [60, 66] }, real: '細緻暖心小名媛：親人，送養會上會躺著給人摸。' },                // 海報
-  { id: 'qiufeng',    name: '秋楓',   personality: 'glutton',  size: [400, 306], spots: { chin: [86, 62], head: [85, 14], belly: [45, 72] }, real: '食量佳、活動力強，但容易緊張。' },                              // 海報「食量佳」
-  { id: 'sher',       name: '雪兒',   personality: 'tsundere', size: [274, 400], spots: { chin: [33, 34], head: [33, 8],  belly: [55, 62] }, real: '認養海報原話：「只認肉泥，其餘免談。」' },                      // 海報＋cats.md「箱子裡偶爾哈氣」
-  { id: 'brook',      name: '布魯克', personality: 'tsundere', size: [400, 256], spots: { chin: [24, 44], head: [25, 12], belly: [55, 62] }, real: '傲嬌小童：活動力極強、喜歡爬高、愛催飯。' },                    // 海報稱號就是「傲嬌小童」
-  { id: 'baobao',     name: '寶寶',   personality: 'tsundere', size: [278, 255], spots: { chin: [32, 58], head: [30, 10], belly: [55, 80] }, real: '特級隱士：專注觀察，保持距離美感。' },                          // 海報
-  { id: 'heimeigui',  name: '黑玫瑰', personality: 'tsundere', size: [366, 194], spots: { chin: [79, 56], head: [80, 18], belly: [50, 76] }, real: '蒙面 I 型俠女：吃飯慢，擅長在角落觀察，極度機警。' },            // 海報
-  { id: 'mile',       name: '米樂',   personality: 'tsundere', size: [400, 246], spots: { chin: [86, 68], head: [83, 30], belly: [50, 78] }, real: '閃電秘密客：膽小、機警、擅觀察。' },                            // 海報
-  { id: 'jinbao',     name: '進寶',   personality: 'demon',    size: [383, 239], spots: { chin: [17, 56], head: [20, 9],  belly: [52, 70] }, real: '官網：「脾氣古怪情緒切換快，偶爾討摸享受、低吼時請勿靠近。」', status: 'adopted' },   // 官網個性欄位（已找到家）
-  { id: 'heimuer',    name: '黑木耳', personality: 'derp',     size: [400, 319], spots: { chin: [87, 36], head: [87, 9],  belly: [52, 56] }, real: '頑皮傻妞：自帶白色脖圍，著迷玩具，吃飯超快。' },                // 海報稱號「頑皮傻妞」
-  { id: 'bruce',      name: '布魯斯', personality: 'derp',     size: [353, 203], spots: { chin: [66, 56], head: [66, 10], belly: [42, 68] }, real: '正氣大哥：身軀纖長，私底下最愛咬塑膠袋。' },                    // 海報
-  { id: 'xiaohu',     name: '小虎',   personality: 'derp',     size: [400, 171], spots: { chin: [13, 62], head: [16, 22], belly: [55, 66] }, real: '白短襪文青男：睡到自然醒，再默默清盤。' },                      // 海報
-  { id: 'qiumei',     name: '秋妹',   personality: 'derp',     size: [400, 356], spots: { chin: [52, 60], head: [36, 20], belly: [36, 80] }, real: '食量佳，較為膽小，喜歡趴趴姿。' },                              // 海報
-  { id: 'corona',     name: '可樂娜', personality: 'derp',     size: [306, 336], spots: { chin: [72, 42], head: [72, 12], belly: [72, 66] }, real: '官網：「緩緩步伐，靜靜探索，乖乖吃喝，穩穩陪伴。」', status: 'adopted' },   // 官網故事（已找到家）
+  { id: 'doudou',     name: '兜兜',   personality: 'glutton',  size: [400, 399], spots: { chin: [71, 43], head: [70, 26],  belly: [65, 57] }, real: '樂活小跟班：親人愛撒嬌，被摸肚子會抱著手快樂踢踢。' },            // cats.md：親人愛撒嬌、舔空罐頭裡的肉屑
+  { id: 'chienchien', name: '錢錢',   personality: 'glutton',  size: [377, 400], spots: { chin: [56, 36], head: [56, 20],  belly: [39, 57] }, real: '天真憨厚暖男：對人超黏，會翻肚討摸。' },                        // 海報
+  { id: 'jill',       name: '吉兒',   personality: 'glutton',  size: [400, 400], spots: { chin: [35, 50], head: [35, 27], belly: [56, 60] }, real: '細緻暖心小名媛：親人，送養會上會躺著給人摸。' },                // 海報
+  { id: 'qiufeng',    name: '秋楓',   personality: 'glutton',  size: [400, 299], spots: { chin: [71, 58], head: [71, 28], belly: [46, 64] }, real: '食量佳、活動力強，但容易緊張。' },                              // 海報「食量佳」
+  { id: 'sher',       name: '雪兒',   personality: 'tsundere', size: [275, 400], spots: { chin: [40, 40], head: [40, 25],  belly: [53, 57] }, real: '認養海報原話：「只認肉泥，其餘免談。」' },                      // 海報＋cats.md「箱子裡偶爾哈氣」
+  { id: 'brook',      name: '布魯克', personality: 'tsundere', size: [400, 257], spots: { chin: [33, 46], head: [34, 26], belly: [53, 58] }, real: '傲嬌小童：活動力極強、喜歡爬高、愛催飯。' },                    // 海報稱號就是「傲嬌小童」
+  { id: 'baobao',     name: '寶寶',   personality: 'tsundere', size: [400, 366], spots: { chin: [38, 55], head: [37, 23], belly: [53, 70] }, real: '特級隱士：專注觀察，保持距離美感。' },                          // 海報
+  { id: 'heimeigui',  name: '黑玫瑰', personality: 'tsundere', size: [400, 212], spots: { chin: [69, 54], head: [69, 30], belly: [50, 67] }, real: '蒙面 I 型俠女：吃飯慢，擅長在角落觀察，極度機警。' },            // 海報
+  { id: 'mile',       name: '米樂',   personality: 'tsundere', size: [400, 247], spots: { chin: [76, 63], head: [74, 36], belly: [50, 70] }, real: '閃電秘密客：膽小、機警、擅觀察。' },                            // 海報
+  { id: 'jinbao',     name: '進寶',   personality: 'demon',    size: [400, 249], spots: { chin: [31, 54], head: [32, 26],  belly: [51, 62] }, real: '官網：「脾氣古怪情緒切換快，偶爾討摸享受、低吼時請勿靠近。」', status: 'adopted' },   // 官網個性欄位（已找到家）
+  { id: 'heimuer',    name: '黑木耳', personality: 'derp',     size: [400, 318], spots: { chin: [72, 42], head: [72, 26],  belly: [51, 54] }, real: '頑皮傻妞：自帶白色脖圍，著迷玩具，吃飯超快。' },                // 海報稱號「頑皮傻妞」
+  { id: 'bruce',      name: '布魯斯', personality: 'derp',     size: [400, 227], spots: { chin: [60, 54], head: [60, 24], belly: [44, 62] }, real: '正氣大哥：身軀纖長，私底下最愛咬塑膠袋。' },                    // 海報
+  { id: 'xiaohu',     name: '小虎',   personality: 'derp',     size: [400, 171], spots: { chin: [24, 59], head: [26, 31], belly: [54, 61] }, real: '白短襪文青男：睡到自然醒，再默默清盤。' },                      // 海報
+  { id: 'qiumei',     name: '秋妹',   personality: 'derp',     size: [400, 357], spots: { chin: [51, 57], head: [41, 30], belly: [41, 70] }, real: '食量佳，較為膽小，喜歡趴趴姿。' },                              // 海報
+  { id: 'corona',     name: '可樂娜', personality: 'derp',     size: [365, 400], spots: { chin: [64, 45], head: [64, 26], belly: [64, 60] }, real: '官網：「緩緩步伐，靜靜探索，乖乖吃喝，穩穩陪伴。」', status: 'adopted' },   // 官網故事（已找到家）
   // ===== 2026-12-02 補齊官網上所有等家的貓（34 隻）：照片在 tools/做貓圖.py 做，real＝官網／認養海報原文（醫療、領養條件不寫），
   //       性格照海報原文分（每行後面寫依據）；noBelly＝不會翻肚，不排進第 3 關摸肚子 =====
-  { id: 'cream', name: '奶油', personality: 'glutton', size: [294, 361], spots: { chin: [60, 64], head: [58, 15], belly: [60, 85] }, real: '亮顏小王子：個性溫潤親人，善討摸不喜抱，被摸會瞇眼、尾巴豎直。', noBelly: true },   // 官網：溫潤親人、善討摸。cats.md：不會翻肚 → noBelly
-  { id: 'panmao', name: '胖毛', personality: 'derp', size: [289, 345], spots: { chin: [29, 34], head: [30, 8], belly: [52, 55] }, real: '貓界馬東石：自成喜感，走路有風，力大無窮；會像人一樣坐著、會翻肚。' },   // 官網：自成喜感、像人一樣坐
-  { id: 'pianpian', name: '片片', personality: 'glutton', size: [289, 341], spots: { chin: [85, 38], head: [80, 12], belly: [72, 62] }, real: '熱情小里長：貼心主動、親人、不挑食。' },   // 海報：熱情、親人、不挑食
-  { id: 'xiaoling', name: '小玲', personality: 'glutton', size: [400, 151], spots: { chin: [90, 75], head: [82, 10], belly: [45, 80] }, real: '歐風古典俏美貓：甜膩美聲，甜蜜翻滾撩人計。' },   // 海報：甜膩美聲、甜蜜翻滾
-  { id: 'knight', name: '小騎士', personality: 'glutton', size: [400, 237], spots: { chin: [20, 52], head: [18, 14], belly: [60, 78] }, real: '正義勇敢小虎斑：會照顧同胎，可親近、喜歡被摸額頭。' },   // 海報：可親近喜摸額頭
-  { id: 'liuhai', name: '瀏海', personality: 'glutton', size: [336, 383], spots: { chin: [62, 37], head: [62, 7], belly: [60, 55] }, real: '健體美顏型男：貴族氣質，易親近，最佳陪伴。' },   // 海報：易親近最佳陪伴
-  { id: 'atai', name: '阿泰', personality: 'derp', size: [400, 225], spots: { chin: [82, 42], head: [80, 10], belly: [48, 78] }, real: '頑皮肥嫩哥：看似笨拙，其實古靈精怪。' },   // 海報：頑皮、看似笨拙
-  { id: 'dama', name: '大媽', personality: 'tsundere', size: [399, 213], spots: { chin: [14, 55], head: [14, 12], belly: [60, 78] }, real: '嫻靜婉約淑女：優雅內向，性情穩定。' },   // 海報：優雅內向
-  { id: 'dangdang', name: '噹噹', personality: 'tsundere', size: [377, 242], spots: { chin: [80, 55], head: [80, 12], belly: [45, 72] }, real: '快閃女飛俠：敏感、機靈，胃口好。' },   // 海報：快閃、敏感
-  { id: 'xiaokuan', name: '小寬', personality: 'derp', size: [215, 400], spots: { chin: [19, 40], head: [19, 12], belly: [45, 65] }, real: '街頭遊俠：親人淘氣。' },   // 海報：親人淘氣（手術經歷不寫）
-  { id: 'beier', name: '貝兒', personality: 'glutton', size: [384, 198], spots: { chin: [86, 55], head: [86, 10], belly: [50, 62] }, real: '微甜系美貓：娃娃般的身形，迷人討喜。' },   // 海報：微甜系、迷人討喜（醫療資訊不寫）
-  { id: 'queen', name: '小皇后', personality: 'derp', size: [327, 360], spots: { chin: [17, 40], head: [17, 12], belly: [48, 64] }, real: '小清新母橘貓：一開始很內向，志工說現在已經不怕人了。' },   // cats.md 11/16：性情變了、現在不怕人（比卡片的「極內向」新）
-  { id: 'shasha', name: '莎莎', personality: 'demon', size: [375, 270], spots: { chin: [28, 64], head: [28, 17], belly: [60, 82] }, real: '健身美少女：好惡分明，恣意搞笑。' },   // 海報：好惡分明 → 心情難捉摸
-  { id: 'chocolate', name: '巧克力', personality: 'tsundere', size: [375, 361], spots: { chin: [28, 44], head: [28, 10], belly: [55, 62] }, real: '正韓系歐巴代表：精實高挑，溫文儒雅不做怪。' },   // 海報：溫文儒雅、不做怪 → 穩重慢熟
-  { id: 'zhuzhu', name: '竹竹', personality: 'glutton', size: [400, 235], spots: { chin: [79, 50], head: [79, 12], belly: [45, 75] }, real: '元氣福相貓：討喜圓臉，享受久摸，快樂翻滾。' },   // 海報：享受久摸、快樂翻滾
-  { id: 'rourou', name: '肉肉', personality: 'glutton', size: [299, 271], spots: { chin: [66, 60], head: [65, 15], belly: [40, 80] }, real: '溫順大媽寶：暖心愛撒嬌，最愛叔叔姨姨。' },   // 海報：暖心愛撒嬌
-  { id: 'damiao', name: '大喵', personality: 'derp', size: [400, 236], spots: { chin: [20, 60], head: [20, 12], belly: [55, 76] }, real: '貓界李榮浩：眼神無辜，個性木訥耿直。' },   // 海報：眼神無辜、木訥耿直
-  { id: 'pipi', name: '皮皮', personality: 'tsundere', size: [400, 222], spots: { chin: [38, 40], head: [38, 8], belly: [62, 75] }, real: '微潤系美貓：享受美好距離，喜歡湯罐，角落生活。' },   // 海報：享受美好距離、角落生物
-  { id: 'baitou', name: '白頭', personality: 'tsundere', size: [400, 234], spots: { chin: [74, 54], head: [75, 12], belly: [40, 76] }, real: '深藏不露攀爬高手：斯文外貌，聰明，身手矯捷。' },   // 海報：深藏不露、斯文
-  { id: 'xiaozhi', name: '小智', personality: 'derp', size: [212, 400], spots: { chin: [31, 44], head: [30, 12], belly: [36, 66] }, real: '敦厚呆萌小哥：溫和但怕生，不挑嘴好照顧。' },   // 海報：敦厚呆萌
-  { id: 'quanquan', name: '圈圈', personality: 'tsundere', size: [373, 186], spots: { chin: [15, 82], head: [25, 44], belly: [62, 80] }, real: '輕柔小媽咪：靦腆文靜，腳步輕快，性格溫潤。' },   // 海報：靦腆文靜
-  { id: 'mimi', name: '大咪', personality: 'glutton', size: [341, 269], spots: { chin: [78, 40], head: [80, 14], belly: [40, 75] }, real: '清秀美貓：友善乖巧、親人，喜歡安靜自居。' },   // 海報：友善乖巧、親人
-  { id: 'xiaomeinu', name: '小美女', personality: 'tsundere', size: [372, 244], spots: { chin: [87, 46], head: [85, 10], belly: [45, 80] }, real: '冷豔誘人美貓：有耐心不躁動，眼神直勾心底。' },   // 海報：冷豔、有耐心
-  { id: 'audi', name: '奧迪', personality: 'demon', size: [283, 363], spots: { chin: [45, 66], head: [45, 10], belly: [50, 88] }, real: '鼻涕大叔：慵懶肥帥，強勁拳擊手。' },   // 官網：強勁拳擊手 → 出拳快
-  { id: 'xiaoya', name: '小牙', personality: 'tsundere', size: [250, 400], spots: { chin: [58, 35], head: [65, 8], belly: [55, 65] }, real: '害羞小媽咪：慢熱、細膩，喜歡被摸頭。' },   // 海報：慢熱、細膩
-  { id: 'meimei', name: '美美', personality: 'glutton', size: [400, 268], spots: { chin: [23, 52], head: [23, 10], belly: [55, 70] }, real: '優雅仕女：胃口極佳，窈窕身形，不老妹妹頭。' },   // 海報：胃口極佳
-  { id: 'debbie', name: '黛比', personality: 'tsundere', size: [230, 400], spots: { chin: [60, 40], head: [60, 10], belly: [50, 66] }, real: '搖滾獨立女貓：有邊界感，觀察力強。' },   // 海報：獨立、有邊界感
-  { id: 'heitou', name: '黑頭', personality: 'glutton', size: [262, 290], spots: { chin: [12, 46], head: [22, 12], belly: [45, 56] }, real: '熱力大頑童：愛說話、裝忙，聞香衝第一。' },   // 官網：聞香衝第一
-  { id: 'bruno', name: '布魯諾', personality: 'derp', size: [306, 214], spots: { chin: [84, 48], head: [83, 12], belly: [40, 75] }, real: '貼心小隨扈：純白萌貓，奶裡奶氣，喜歡跟在腳邊蹭頭討摸。' },   // 海報：奶裡奶氣
-  { id: 'naitang', name: '奶糖', personality: 'demon', size: [206, 300], spots: { chin: [80, 35], head: [80, 8], belly: [50, 62] }, real: '異瞳極美貓：少見異色雙瞳，靈活快閃、不易捉摸。' },   // 海報：不易捉摸
-  { id: 'guotang', name: '果糖', personality: 'tsundere', size: [380, 203], spots: { chin: [88, 48], head: [83, 8], belly: [45, 75] }, real: '溫柔內斂美貓：斜分頭、富含仙氣，喜歡乾飼料。' },   // 海報：溫柔內斂
-  { id: 'bingtang', name: '冰糖', personality: 'derp', size: [400, 252], spots: { chin: [82, 68], head: [90, 40], belly: [60, 65] }, real: '特級甜蜜尤物：妙鼻貼黑鼻心，喜歡翻滾、偷咬、撒嬌。' },   // 海報：喜翻滾偷咬撒嬌
-  { id: 'heizhenzhu', name: '黑珍珠', personality: 'glutton', size: [400, 254], spots: { chin: [65, 70], head: [88, 66], belly: [35, 45] }, real: '珠光少女：光澤毛色、身手敏捷，給罐頭就給摸。' },   // 海報：給罐頭就給摸
-  { id: 'heizuanshi', name: '黑鑽石', personality: 'derp', size: [286, 400], spots: { chin: [44, 44], head: [43, 10], belly: [35, 66] }, real: '逗趣嘟嘟小嘴貓：可愛嘟嘟嘴，睡前會討摸，清盤徹底，喝水量多。' },   // 海報：逗趣嘟嘟嘴
-].map(c => ({ img: `img/cats/${c.id}.webp`, url: `${SITE}/cat/${c.id}.html`, gone: false, ...c, status: c.status || 'waiting', manual: c.status || '' }));
+  { id: 'cream', name: '奶油', personality: 'glutton', size: [326, 400], spots: { chin: [56, 59], head: [55, 29], belly: [56, 72] }, real: '亮顏小王子：個性溫潤親人，善討摸不喜抱，被摸會瞇眼、尾巴豎直。', noBelly: true },   // 官網：溫潤親人、善討摸。cats.md：不會翻肚 → noBelly
+  { id: 'panmao', name: '胖毛', personality: 'derp', size: [334, 400], spots: { chin: [35, 38], head: [35, 19], belly: [52, 54] }, real: '貓界馬東石：自成喜感，走路有風，力大無窮；會像人一樣坐著、會翻肚。' },   // 官網：自成喜感、像人一樣坐
+  { id: 'pianpian', name: '片片', personality: 'glutton', size: [340, 400], spots: { chin: [74, 42], head: [70, 24], belly: [65, 58] }, real: '熱情小里長：貼心主動、親人、不挑食。' },   // 海報：熱情、親人、不挑食
+  { id: 'xiaoling', name: '小玲', personality: 'glutton', size: [400, 151], spots: { chin: [77, 67], head: [71, 24], belly: [47, 70] }, real: '歐風古典俏美貓：甜膩美聲，甜蜜翻滾撩人計。' },   // 海報：甜膩美聲、甜蜜翻滾
+  { id: 'knight', name: '小騎士', personality: 'glutton', size: [400, 237], spots: { chin: [32, 51], head: [31, 28], belly: [56, 67] }, real: '正義勇敢小虎斑：會照顧同胎，可親近、喜歡被摸額頭。' },   // 海報：可親近喜摸額頭
+  { id: 'liuhai', name: '瀏海', personality: 'glutton', size: [348, 400], spots: { chin: [58, 41], head: [58, 19], belly: [57, 53] }, real: '健體美顏型男：貴族氣質，易親近，最佳陪伴。' },   // 海報：易親近最佳陪伴
+  { id: 'atai', name: '阿泰', personality: 'derp', size: [400, 226], spots: { chin: [70, 45], head: [68, 26], belly: [49, 67] }, real: '頑皮肥嫩哥：看似笨拙，其實古靈精怪。' },   // 海報：頑皮、看似笨拙
+  { id: 'dama', name: '大媽', personality: 'tsundere', size: [400, 214], spots: { chin: [29, 53], head: [29, 28], belly: [56, 67] }, real: '嫻靜婉約淑女：優雅內向，性情穩定。' },   // 海報：優雅內向
+  { id: 'dangdang', name: '噹噹', personality: 'tsundere', size: [400, 257], spots: { chin: [69, 53], head: [69, 27], belly: [47, 64] }, real: '快閃女飛俠：敏感、機靈，胃口好。' },   // 海報：快閃、敏感
+  { id: 'xiaokuan', name: '小寬', personality: 'derp', size: [215, 400], spots: { chin: [31, 44], head: [31, 27], belly: [47, 59] }, real: '街頭遊俠：親人淘氣。' },   // 海報：親人淘氣（手術經歷不寫）
+  { id: 'beier', name: '貝兒', personality: 'glutton', size: [400, 206], spots: { chin: [72, 53], head: [72, 26], belly: [50, 57] }, real: '微甜系美貓：娃娃般的身形，迷人討喜。' },   // 海報：微甜系、迷人討喜（醫療資訊不寫）
+  { id: 'queen', name: '小皇后', personality: 'derp', size: [363, 400], spots: { chin: [30, 44], head: [30, 27], belly: [49, 58] }, real: '小清新母橘貓：一開始很內向，志工說現在已經不怕人了。' },   // cats.md 11/16：性情變了、現在不怕人（比卡片的「極內向」新）
+  { id: 'shasha', name: '莎莎', personality: 'demon', size: [400, 282], spots: { chin: [36, 59], head: [36, 29], belly: [56, 70] }, real: '健身美少女：好惡分明，恣意搞笑。' },   // 海報：好惡分明 → 心情難捉摸
+  { id: 'chocolate', name: '巧克力', personality: 'tsundere', size: [400, 385], spots: { chin: [36, 46], head: [36, 25], belly: [53, 58] }, real: '正韓系歐巴代表：精實高挑，溫文儒雅不做怪。' },   // 海報：溫文儒雅、不做怪 → 穩重慢熟
+  { id: 'zhuzhu', name: '竹竹', personality: 'glutton', size: [400, 235], spots: { chin: [69, 50], head: [69, 26], belly: [47, 66] }, real: '元氣福相貓：討喜圓臉，享受久摸，快樂翻滾。' },   // 海報：享受久摸、快樂翻滾
+  { id: 'rourou', name: '肉肉', personality: 'glutton', size: [400, 361], spots: { chin: [61, 57], head: [60, 27], belly: [43, 70] }, real: '溫順大媽寶：暖心愛撒嬌，最愛叔叔姨姨。' },   // 海報：暖心愛撒嬌
+  { id: 'damiao', name: '大喵', personality: 'derp', size: [400, 236], spots: { chin: [31, 57], head: [31, 26], belly: [53, 67] }, real: '貓界李榮浩：眼神無辜，個性木訥耿直。' },   // 海報：眼神無辜、木訥耿直
+  { id: 'pipi', name: '皮皮', personality: 'tsundere', size: [400, 222], spots: { chin: [42, 43], head: [42, 21], belly: [58, 67] }, real: '微潤系美貓：享受美好距離，喜歡湯罐，角落生活。' },   // 海報：享受美好距離、角落生物
+  { id: 'baitou', name: '白頭', personality: 'tsundere', size: [400, 234], spots: { chin: [66, 53], head: [67, 25], belly: [43, 67] }, real: '深藏不露攀爬高手：斯文外貌，聰明，身手矯捷。' },   // 海報：深藏不露、斯文
+  { id: 'xiaozhi', name: '小智', personality: 'derp', size: [211, 400], spots: { chin: [38, 46], head: [38, 26], belly: [41, 60] }, real: '敦厚呆萌小哥：溫和但怕生，不挑嘴好照顧。' },   // 海報：敦厚呆萌
+  { id: 'quanquan', name: '圈圈', personality: 'tsundere', size: [400, 199], spots: { chin: [25, 73], head: [32, 46], belly: [59, 72] }, real: '輕柔小媽咪：靦腆文靜，腳步輕快，性格溫潤。' },   // 海報：靦腆文靜
+  { id: 'mimi', name: '大咪', personality: 'glutton', size: [400, 316], spots: { chin: [69, 43], head: [70, 26], belly: [43, 67] }, real: '清秀美貓：友善乖巧、親人，喜歡安靜自居。' },   // 海報：友善乖巧、親人
+  { id: 'xiaomeinu', name: '小美女', personality: 'tsundere', size: [400, 262], spots: { chin: [72, 48], head: [71, 26], belly: [47, 68] }, real: '冷豔誘人美貓：有耐心不躁動，眼神直勾心底。' },   // 海報：冷豔、有耐心
+  { id: 'audi', name: '奧迪', personality: 'demon', size: [312, 400], spots: { chin: [47, 60], head: [47, 25], belly: [50, 74] }, real: '鼻涕大叔：慵懶肥帥，強勁拳擊手。' },   // 官網：強勁拳擊手 → 出拳快
+  { id: 'xiaoya', name: '小牙', personality: 'tsundere', size: [250, 400], spots: { chin: [55, 41], head: [59, 25], belly: [53, 59] }, real: '害羞小媽咪：慢熱、細膩，喜歡被摸頭。' },   // 海報：慢熱、細膩
+  { id: 'meimei', name: '美美', personality: 'glutton', size: [400, 253], spots: { chin: [35, 51], head: [35, 24], belly: [55, 63] }, real: '優雅仕女：胃口極佳，窈窕身形，不老妹妹頭。' },   // 海報：胃口極佳
+  { id: 'debbie', name: '黛比', personality: 'tsundere', size: [230, 400], spots: { chin: [56, 44], head: [56, 26], belly: [50, 60] }, real: '搖滾獨立女貓：有邊界感，觀察力強。' },   // 海報：獨立、有邊界感
+  { id: 'heitou', name: '黑頭', personality: 'glutton', size: [362, 400], spots: { chin: [26, 48], head: [33, 26], belly: [47, 54] }, real: '熱力大頑童：愛說話、裝忙，聞香衝第一。' },   // 官網：聞香衝第一
+  { id: 'bruno', name: '布魯諾', personality: 'derp', size: [400, 279], spots: { chin: [70, 49], head: [70, 28], belly: [44, 65] }, real: '貼心小隨扈：純白萌貓，奶裡奶氣，喜歡跟在腳邊蹭頭討摸。' },   // 海報：奶裡奶氣
+  { id: 'naitang', name: '奶糖', personality: 'demon', size: [274, 400], spots: { chin: [68, 41], head: [68, 25], belly: [50, 57] }, real: '異瞳極美貓：少見異色雙瞳，靈活快閃、不易捉摸。' },   // 海報：不易捉摸
+  { id: 'guotang', name: '果糖', personality: 'tsundere', size: [400, 225], spots: { chin: [73, 50], head: [70, 27], belly: [47, 66] }, real: '溫柔內斂美貓：斜分頭、富含仙氣，喜歡乾飼料。' },   // 海報：溫柔內斂
+  { id: 'bingtang', name: '冰糖', personality: 'derp', size: [400, 254], spots: { chin: [75, 64], head: [81, 42], belly: [58, 62] }, real: '特級甜蜜尤物：妙鼻貼黑鼻心，喜歡翻滾、偷咬、撒嬌。' },   // 海報：喜翻滾偷咬撒嬌
+  { id: 'heizhenzhu', name: '黑珍珠', personality: 'glutton', size: [400, 254], spots: { chin: [60, 63], head: [74, 60], belly: [41, 47] }, real: '珠光少女：光澤毛色、身手敏捷，給罐頭就給摸。' },   // 海報：給罐頭就給摸
+  { id: 'heizuanshi', name: '黑鑽石', personality: 'derp', size: [281, 400], spots: { chin: [46, 46], head: [46, 25], belly: [41, 60] }, real: '逗趣嘟嘟小嘴貓：可愛嘟嘟嘴，睡前會討摸，清盤徹底，喝水量多。' },   // 海報：逗趣嘟嘟嘴
+].map(c => ({ img: `img/cats/${c.id}.webp?v=${IMG_V}`, sil: `img/cats/sil/${c.id}.webp?v=${IMG_V}`, url: `${SITE}/cat/${c.id}.html`, gone: false, ...c, status: c.status || 'waiting', manual: c.status || '' }));
 // ===== 每隻貓的狀態（status）=====
 //   waiting＝等家中、adopted＝已找到家：開場自動跟官網同步，不用手改（官網上找不到的＝下架，不再抽到）
 //   angel＝去雲端當小天使：貓窩告知後，在那隻貓那一行手動加 status: 'angel'（有紀念貼文的話再加 memorial: '貼文網址'）。
@@ -1484,7 +1486,7 @@ function openDex(tab = dexTab) {
       : `<div class="ach locked"><span class="ic">🔒</span><span><b>???</b><small>${esc(t.hint)}</small></span></div>`).join('');
   } else {
     body.innerHTML = `<p class="roster-head">已遇見 ${met.length} / 全部 ${cats.length} 隻。遊戲性格只是遊戲設定；「真實的牠」才是牠真正的個性。</p><div class="roster">${cats.map(c => {
-      if (!st.met.includes(c.id)) return `<div class="mate unmet"><div class="ph"><img src="${c.img}" alt="" loading="lazy"></div><b>？？？</b><span>還沒遇見</span></div>`;
+      if (!st.met.includes(c.id)) return `<div class="mate unmet"><div class="ph"><img src="${c.sil}" alt="" loading="lazy"></div><b>？？？</b><span>還沒遇見</span></div>`;
       const s = st.cats[c.id] || { n: 0, ok: 0, bite: 0 };
       const lvl = s.bite >= 3 && s.bite > s.ok ? '被嫌棄中' : s.ok >= 6 ? '專屬按摩師' : s.ok >= 3 ? '混熟了' : s.ok >= 1 ? '認識了' : '初次見面';
       const tag = c.status === 'angel' ? '<span class="st angel">🌈 彩虹橋小天使</span>' : c.status === 'adopted' ? '<span class="st home">🏡 已找到家</span>' : '';
@@ -1547,7 +1549,7 @@ $('dexBtn2').onclick = () => openDex();
 // 開始畫面：隨機三隻主子的黑色剪影＋問號（盲盒，開始才揭曉是誰）
 function drawBoxes() {
   const pool = avail().slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  $('boxes').innerHTML = pool.slice(0, 3).map(c => `<span class="mys"><img src="${c.img}" alt=""><b>?</b></span>`).join('');
+  $('boxes').innerHTML = pool.slice(0, 3).map(c => `<span class="mys"><img src="${c.sil}" alt=""><b>?</b></span>`).join('');
 }
 drawBoxes();
 drawTitle(); drawMute(); show('titleScreen');
