@@ -825,6 +825,39 @@ function noise(dur, freq, vol, delay = 0) {
     s.connect(f).connect(g).connect(AC.destination); s.start(t);
   } catch {}
 }
+/* ---------- 背景音樂：Flow Music 生的 8-bit 曲「Tiptoe Purr」，切成無縫循環（audio/bgm.mp3＋bgm.json，工具跟胖毛飛彈共用 fatmao/tools/做配樂循環.py） ----------
+   按「開始擼貓」才開始下載，之後一直循環。擼的時候音樂自動壓小，讓呼嚕聲聽得到。靜音鍵一起管。 */
+const BGM_VOL = 0.14;        // 背景音樂音量（照胖毛飛彈：用戶嫌 0.28 太大聲）
+const BGM_DUCK = 0.4;        // 擼貓（呼嚕）時音樂剩幾成
+const BGM_V = '20261208';    // 換曲子就改這個號碼，手機才不會用快取的舊檔
+const BGM = { gain: null, src: null, buf: null, meta: null, loading: false, duck: false };
+const bgmLevel = () => BGM_VOL * (BGM.duck ? BGM_DUCK : 1);
+function bgmStart() {
+  if (!AC || muted || BGM.src) return;
+  if (!BGM.buf) { bgmLoad(); return; }
+  if (!BGM.gain) { BGM.gain = AC.createGain(); BGM.gain.connect(AC.destination); }
+  BGM.gain.gain.cancelScheduledValues(AC.currentTime);
+  BGM.gain.gain.setValueAtTime(0, AC.currentTime); BGM.gain.gain.linearRampToValueAtTime(bgmLevel(), AC.currentTime + 0.4);
+  const src = AC.createBufferSource(); src.buffer = BGM.buf; src.loop = true;
+  src.loopStart = BGM.meta.loopStart; src.loopEnd = BGM.meta.loopStart + BGM.meta.loopLen;
+  src.connect(BGM.gain); src.start(0, BGM.meta.loopStart); BGM.src = src;
+}
+function bgmStop() { if (BGM.src) { try { BGM.src.stop(); } catch {} BGM.src = null; } }
+function bgmDuck(on) { BGM.duck = on; if (BGM.gain && BGM.src) { const t = AC.currentTime; BGM.gain.gain.cancelScheduledValues(t); BGM.gain.gain.setTargetAtTime(bgmLevel(), t, 0.12); } }
+async function bgmLoad() {
+  if (BGM.loading || !AC) return; BGM.loading = true;
+  try {
+    const [meta, ab] = await Promise.all([
+      fetch(`audio/bgm.json?v=${BGM_V}`).then(r => r.json()),
+      fetch(`audio/bgm.mp3?v=${BGM_V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+    ]);
+    BGM.buf = await new Promise((ok, ng) => { const p = AC.decodeAudioData(ab, ok, ng); if (p && p.catch) p.catch(ng); });   // 舊 Safari 只吃 callback
+    BGM.meta = meta; bgmStart();
+  } catch { BGM.loading = false; }    // 載不到就算了，下次按開始再試
+}
+// 切到別的 App／分頁就整個暫停，回來再繼續
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (!muted) AC.resume(); });
+
 function purrStart() {
   if (muted || !AC || purr) return;
   try {
@@ -832,14 +865,14 @@ function purrStart() {
     o.type = 'sawtooth'; o.frequency.value = 68; lp.type = 'lowpass'; lp.frequency.value = 320;
     g.gain.value = 0.07; lfo.frequency.value = 20; lg.gain.value = 0.07;
     lfo.connect(lg).connect(g.gain); o.connect(lp).connect(g).connect(AC.destination);
-    o.start(); lfo.start(); purr = { o, lfo, g };
+    o.start(); lfo.start(); purr = { o, lfo, g }; bgmDuck(true);
   } catch {}
 }
 function purrSet(v) { if (!purr) return; const t = AC.currentTime; purr.lfo.frequency.setTargetAtTime(18 + v * 0.22, t, 0.05); purr.o.frequency.setTargetAtTime(64 + v * 0.35, t, 0.05); }
 function purrStop() {
   if (!purr) return;
   try { const t = AC.currentTime; purr.g.gain.cancelScheduledValues(t); purr.g.gain.setTargetAtTime(0, t, 0.02); purr.o.stop(t + 0.12); purr.lfo.stop(t + 0.12); } catch {}
-  purr = null;
+  purr = null; bgmDuck(false);
 }
 const SFX = {
   ding() { tone(988, 0.16, 'sine', 0.16); tone(784, 0.3, 'sine', 0.16, 0.14); },
@@ -865,7 +898,7 @@ const SFX = {
   },
 };
 function drawMute() { for (const id of ['muteBtn', 'muteBtn0']) { $(id).textContent = muted ? '🔇' : '🔊'; $(id).setAttribute('aria-label', muted ? '開啟聲音' : '靜音'); } }
-for (const id of ['muteBtn', 'muteBtn0']) $(id).onclick = () => { muted = !muted; store.set('muted', muted); if (muted) purrStop(); else ensureAudio(); drawMute(); };   // 開始畫面也能先關聲音
+for (const id of ['muteBtn', 'muteBtn0']) $(id).onclick = () => { muted = !muted; store.set('muted', muted); if (muted) { purrStop(); bgmStop(); } else { ensureAudio(); bgmStart(); } drawMute(); };   // 開始畫面也能先關聲音
 
 // ================= 滿意度＋判定 =================
 // 滿意度：放手的位置越接近綠區正中間越滿意（綠區正中間 100%、邊緣 80%，太早離綠區 40 個百分點歸零、太晚衝到 100% 歸零）
@@ -945,7 +978,7 @@ function drawCats(first) {
 }
 
 function startRun(first) {
-  ensureAudio();
+  ensureAudio(); bgmStart();
   LEVELS = levelsOf(S.diff);
   S.cats = drawCats(typeof first === 'string' ? first : null); S.lv = 0; S.res = []; S.outcome = ''; S.fresh = [];
   $('tally').hidden = true;
