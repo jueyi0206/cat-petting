@@ -294,6 +294,8 @@ button{cursor:pointer}
 .angel-txt{margin:0;color:var(--soft);font-size:15px;font-weight:800;line-height:1.7}
 .mate .st{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:900;vertical-align:2px}
 .mate .st.angel{background:#e7f0ff;color:#5a74b8}
+.mate .st.shop{background:#fff1dc;color:#b8741a}
+.mate .shop{color:#b8741a;font-weight:900;text-decoration:none}
 .mate .st.home{background:#e4f5ea;color:var(--ok)}
 .mate.is-angel{background:linear-gradient(180deg,#f2f7ff,#fffaf3)}
 .mate .angel-note{color:#5a74b8;font-weight:700}
@@ -647,7 +649,7 @@ const CATS_DATA = [
   { id: 'doudou',     name: '兜兜',   personality: 'glutton',  size: [400, 399], spots: { chin: [71, 43], head: [70, 26],  belly: [65, 57] }, real: '樂活小跟班：親人愛撒嬌，被摸肚子會抱著手快樂踢踢。' },            // cats.md：親人愛撒嬌、舔空罐頭裡的肉屑
   { id: 'chienchien', name: '錢錢',   personality: 'glutton',  size: [377, 400], spots: { chin: [56, 36], head: [56, 20],  belly: [39, 57] }, real: '天真憨厚暖男：對人超黏，會翻肚討摸。' },                        // 海報
   { id: 'jill',       name: '吉兒',   personality: 'glutton',  size: [400, 400], spots: { chin: [35, 50], head: [35, 27], belly: [56, 60] }, real: '細緻暖心小名媛：親人，送養會上會躺著給人摸。' },                // 海報
-  { id: 'qiufeng',    name: '秋楓',   personality: 'glutton',  size: [400, 299], spots: { chin: [71, 58], head: [71, 28], belly: [46, 64] }, real: '食量佳、活動力強，但容易緊張。' },                              // 海報「食量佳」
+  { id: 'qiufeng',    name: '秋楓',   personality: 'glutton',  size: [400, 299], spots: { chin: [71, 58], head: [71, 28], belly: [46, 64] }, real: '食量佳、活動力強，但容易緊張。', status: 'shop' },                              // 海報「食量佳」
   { id: 'sher',       name: '雪兒',   personality: 'tsundere', size: [275, 400], spots: { chin: [40, 40], head: [40, 25],  belly: [53, 57] }, real: '認養海報原話：「只認肉泥，其餘免談。」' },                      // 海報＋cats.md「箱子裡偶爾哈氣」
   { id: 'brook',      name: '布魯克', personality: 'tsundere', size: [400, 257], spots: { chin: [33, 46], head: [34, 26], belly: [53, 58] }, real: '傲嬌小童：活動力極強、喜歡爬高、愛催飯。' },                    // 海報稱號就是「傲嬌小童」
   { id: 'baobao',     name: '寶寶',   personality: 'tsundere', size: [400, 366], spots: { chin: [38, 55], head: [37, 23], belly: [53, 70] }, real: '特級隱士：專注觀察，保持距離美感。' },                          // 海報
@@ -657,7 +659,7 @@ const CATS_DATA = [
   { id: 'heimuer',    name: '黑木耳', personality: 'derp',     size: [400, 318], spots: { chin: [72, 42], head: [72, 26],  belly: [51, 54] }, real: '頑皮傻妞：自帶白色脖圍，著迷玩具，吃飯超快。' },                // 海報稱號「頑皮傻妞」
   { id: 'bruce',      name: '布魯斯', personality: 'derp',     size: [400, 227], spots: { chin: [60, 54], head: [60, 24], belly: [44, 62] }, real: '正氣大哥：身軀纖長，私底下最愛咬塑膠袋。' },                    // 海報
   { id: 'xiaohu',     name: '小虎',   personality: 'derp',     size: [400, 171], spots: { chin: [24, 59], head: [26, 31], belly: [54, 61] }, real: '白短襪文青男：睡到自然醒，再默默清盤。' },                      // 海報
-  { id: 'qiumei',     name: '秋妹',   personality: 'derp',     size: [400, 357], spots: { chin: [51, 57], head: [41, 30], belly: [41, 70] }, real: '食量佳，較為膽小，喜歡趴趴姿。' },                              // 海報
+  { id: 'qiumei',     name: '秋妹',   personality: 'derp',     size: [400, 357], spots: { chin: [51, 57], head: [41, 30], belly: [41, 70] }, real: '食量佳，較為膽小，喜歡趴趴姿。', status: 'shop' },                              // 海報
   { id: 'corona',     name: '可樂娜', personality: 'derp',     size: [365, 400], spots: { chin: [64, 45], head: [64, 26], belly: [64, 60] }, real: '官網：「緩緩步伐，靜靜探索，乖乖吃喝，穩穩陪伴。」', status: 'adopted' },   // 官網故事（已找到家）
   // ===== 2026-12-02 補齊官網上所有等家的貓（34 隻）：照片在 tools/做貓圖.py 做，real＝官網／認養海報原文（醫療、領養條件不寫），
   //       性格照海報原文分（每行後面寫依據）；noBelly＝不會翻肚，不排進第 3 關摸肚子 =====
@@ -700,6 +702,8 @@ const CATS_DATA = [
 //   waiting＝等家中、adopted＝已找到家：開場自動跟官網同步，不用手改（官網上找不到的＝下架，不再抽到）
 //   angel＝去雲端當小天使：貓窩告知後，在那隻貓那一行手動加 status: 'angel'（有紀念貼文的話再加 memorial: '貼文網址'）。
 //          手動標了 angel 就一直留在遊戲裡，官網下架也不會消失；結算、名冊的文字自動換成懷念的說法（不用「過世」這類字眼）
+//   shop＝去當店貓：用戶告知後手動加 status: 'shop'（秋楓、秋妹 2026-12）。一樣永遠留著、只註明「・店貓」，官網還沒改也照這個顯示
+//   規則見 PLAYBOOK 9-3：貓的狀態變了一律「不拿掉、只註明」
 const angelNote = c => `【${c.name}】已經去彩虹橋當快樂的小天使了，但牠永遠是日日暖暖中途貓窩的一份子。謝謝你在遊戲裡又陪牠玩了一次！`;
 const WAITING_URL = `${SITE}/cats.html`;   // 小天使卡片底下「看看現在還在等家的夥伴」
 const CAT = Object.fromEntries(CATS_DATA.map(c => [c.id, c]));
@@ -957,7 +961,7 @@ function setCat() {
   box.style.setProperty('--ar', cat.size[0] / cat.size[1]);
   $('catImg').src = cat.img; loaded.add(cat.id);
   preload(S.cats[S.lv + 1]);                         // 先載下一關的貓
-  $('tag').textContent = `主子：${cat.name}${cat.status === 'angel' ? ' 🌈' : ''}`;
+  $('tag').textContent = `主子：${cat.name}${cat.status === 'angel' ? ' 🌈' : cat.status === 'shop' ? '・店貓' : ''}`;
   const [x, y] = cat.spots[LEVELS[S.lv].spot];
   for (const el of [$('target'), $('hand')]) { el.style.left = x + '%'; el.style.top = y + '%'; }
   $('hand').classList.toggle('flip', x > 62);        // 部位靠右：手從左下伸過來
@@ -1238,7 +1242,7 @@ function finish() {
   if (win) {
     const [a, b, boss] = S.res.map(r => CAT[r.cat]), trio = [[a, 'l'], [boss, 'boss'], [b, 'r']], sz = groupSizes(trio.map(([c]) => c));
     $('mediaGroup').innerHTML = trio.map(([c, cls], i) =>
-      `<a class="${cls}" data-cat="${c.id}" aria-label="認識${esc(c.name)}" style="width:${sz[i].w}%;height:${sz[i].h}%"><img src="${c.img}" alt="${esc(c.name)}"><span class="nm">${c.status === 'angel' ? '🌈 ' : ''}${esc(c.name)}<span class="ar"> ↗</span></span></a>`).join('');
+      `<a class="${cls}" data-cat="${c.id}" aria-label="認識${esc(c.name)}" style="width:${sz[i].w}%;height:${sz[i].h}%"><img src="${c.img}" alt="${esc(c.name)}"><span class="nm">${c.status === 'angel' ? '🌈 ' : ''}${esc(c.name)}${c.status === 'shop' ? '・店貓' : ''}<span class="ar"> ↗</span></span></a>`).join('');
     $('mediaGroup').querySelectorAll('a[data-cat]').forEach(a => linkCat(a, CAT[a.dataset.cat]));
   } else { $('mediaGroup').innerHTML = ''; $('mediaImg').src = cat.img; }
   const d = new Date(); $('rDate').textContent = `${d.getMonth() + 1}/${d.getDate()}`;
@@ -1260,6 +1264,7 @@ function finish() {
   const mb = $('meetBtn'), nm = `<span class="nw">【${esc(cat.name)}】</span>`;
   linkCat(mb, cat);
   if (cat.status === 'angel') mb.innerHTML = S.outcome === 'bite' ? `☁️ ${nm}在雲端還是這麼有個性` : `🌈 懷念${nm}小天使`;
+  else if (cat.status === 'shop') mb.innerHTML = `🏪 ${nm}現在是店貓，還是趕來陪你玩！`;
   else if (cat.status === 'adopted') mb.innerHTML = `🎉 ${nm}已經找到幸福的家囉！`;
   else mb.innerHTML = S.outcome === 'bite' ? `🏠 帶走這隻兇手${nm}` : `🏠 認識${esc(cat.name)}本尊`;
   startTally(score);     // 先演計分，演完才出結算卡
@@ -1489,13 +1494,14 @@ function openDex(tab = dexTab) {
       if (!st.met.includes(c.id)) return `<div class="mate unmet"><div class="ph"><img src="${c.sil}" alt="" loading="lazy"></div><b>？？？</b><span>還沒遇見</span></div>`;
       const s = st.cats[c.id] || { n: 0, ok: 0, bite: 0 };
       const lvl = s.bite >= 3 && s.bite > s.ok ? '被嫌棄中' : s.ok >= 6 ? '專屬按摩師' : s.ok >= 3 ? '混熟了' : s.ok >= 1 ? '認識了' : '初次見面';
-      const tag = c.status === 'angel' ? '<span class="st angel">🌈 彩虹橋小天使</span>' : c.status === 'adopted' ? '<span class="st home">🏡 已找到家</span>' : '';
+      const tag = c.status === 'angel' ? '<span class="st angel">🌈 彩虹橋小天使</span>' : c.status === 'shop' ? '<span class="st shop">🏪 店貓</span>' : c.status === 'adopted' ? '<span class="st home">🏡 已找到家</span>' : '';
       return `<div class="mate${c.status === 'angel' ? ' is-angel' : ''}"><div class="ph"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}${tag}</b>`
         + `<span class="pers">遊戲性格：${P(c).emoji} ${esc(P(c).label)}</span><span class="real">真實的牠：${esc(c.real)}</span>`
         + `<span>被嚕 ${s.n} 次（成功 ${s.ok}／被咬 ${s.bite}）</span><span class="lvl">${lvl}</span>`
         + `<button type="button" class="play-cat" data-play="${c.id}">🐾 再找牠玩</button>`
         + (c.status === 'angel' ? `<span class="angel-note">${esc(angelNote(c))}</span>`
             + (c.memorial ? `<a href="${esc(c.memorial)}" target="_blank" rel="noopener" class="angel">🌈 看牠的紀念貼文</a>` : `<a href="${WAITING_URL}" target="_blank" rel="noopener" class="angel">看看現在還在等家的夥伴 →</a>`)
+          : c.status === 'shop' ? `<a href="${c.url}" target="_blank" rel="noopener" class="shop">🏪 現在是店貓・看牠的介紹</a>`
           : c.status === 'adopted' ? `<a href="${c.url}" target="_blank" rel="noopener" class="home">🎉 已找到家・看牠的故事</a>`
           : `<a href="${c.url}" target="_blank" rel="noopener">🏠 查看認養資訊</a>`) + '</div>';
     }).join('')}</div>`;
@@ -1522,17 +1528,18 @@ function loadSite() {
   s.onload = () => { if (applySite(window.CAT_DATA)) drawTitle(); };   // 同步完更新開始畫面的等家隻數
   document.head.appendChild(s);
 }
-// 官網資料 → 每隻貓的狀態。手動標 angel 的永遠留著；官網之後如果也加了 status: 'angel'，一樣當小天使
+// 官網資料 → 每隻貓的狀態。手動標 angel／shop 的永遠留著；官網之後如果也加了 status: 'angel'，一樣當小天使
 function applySite(d) {
   if (!d || !Array.isArray(d.cats)) return false;
   const angel = new Set(d.cats.filter(c => c && c.status === 'angel').map(c => c.id));
   const wait = new Set(d.cats.filter(c => c && c.status !== 'home' && c.status !== 'angel').map(c => c.id));
   const home = new Set([...d.cats.filter(c => c && c.status === 'home'), ...(Array.isArray(d.adopted) ? d.adopted : [])].map(c => c && c.id));
-  const missing = CATS_DATA.filter(c => c.manual !== 'angel' && !wait.has(c.id) && !home.has(c.id) && !angel.has(c.id));
+  const missing = CATS_DATA.filter(c => c.manual !== 'angel' && c.manual !== 'shop' && !wait.has(c.id) && !home.has(c.id) && !angel.has(c.id));
   if (missing.length > CATS_DATA.length / 2) return false;   // 官網資料怪怪的就不套用
   for (const c of CATS_DATA) {
     c.gone = false;
     if (c.manual === 'angel' || angel.has(c.id)) c.status = 'angel';
+    else if (c.manual === 'shop') c.status = 'shop';                 // 手動標的店貓：官網還寫等家也照店貓顯示
     else if (wait.has(c.id)) c.status = 'waiting';
     else if (home.has(c.id)) c.status = 'adopted';
     else c.gone = true;                                           // 官網下架了：不再抽到、名冊也不列
