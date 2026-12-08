@@ -827,13 +827,14 @@ function noise(dur, freq, vol, delay = 0) {
 }
 /* ---------- 背景音樂：Flow Music 生的 8-bit 曲「Tiptoe Purr」，切成無縫循環（audio/bgm.mp3＋bgm.json，工具跟胖毛飛彈共用 fatmao/tools/做配樂循環.py） ----------
    按「開始擼貓」才開始下載，之後一直循環。擼的時候音樂自動壓小，讓呼嚕聲聽得到。靜音鍵一起管。 */
+const BGM_ON = false;        // 2026-12-08 用戶試聽覺得「Tiptoe Purr」跟遊戲不搭，先關掉（不會下載音樂）；有新曲子換好 audio/bgm.mp3 再改 true
 const BGM_VOL = 0.14;        // 背景音樂音量（照胖毛飛彈：用戶嫌 0.28 太大聲）
 const BGM_DUCK = 0.4;        // 擼貓（呼嚕）時音樂剩幾成
 const BGM_V = '20261208';    // 換曲子就改這個號碼，手機才不會用快取的舊檔
 const BGM = { gain: null, src: null, buf: null, meta: null, loading: false, duck: false };
 const bgmLevel = () => BGM_VOL * (BGM.duck ? BGM_DUCK : 1);
 function bgmStart() {
-  if (!AC || muted || BGM.src) return;
+  if (!BGM_ON || !AC || muted || BGM.src) return;
   if (!BGM.buf) { bgmLoad(); return; }
   if (!BGM.gain) { BGM.gain = AC.createGain(); BGM.gain.connect(AC.destination); }
   BGM.gain.gain.cancelScheduledValues(AC.currentTime);

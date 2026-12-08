@@ -28,6 +28,6 @@
 
 貓咪志工自製。
 
-## 背景音樂
+## 背景音樂（2026-12-08 先關掉：用戶覺得不搭，`BGM_ON = false`）
 
 Google Flow Music 生成的 8-bit 曲「Tiptoe Purr」，切成 16 小節無縫循環（`audio/bgm.mp3`＋`bgm.json`，工具 `../fatmao/tools/做配樂循環.py`）。按開始才下載，擼貓時自動壓小讓呼嚕聲出來，靜音鍵一起管。
